@@ -30,7 +30,6 @@ fbq('track', 'PageView');
 html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
 img{max-width:100%}
-/* السنتا الفوق - الكتبة فالوسط */
 .calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;white-space:nowrap;height:38px;min-height:38px;display:flex;align-items:center;direction:rtl;font-family:"Cairo",sans-serif;font-weight:700;font-size:13.5px;line-height:1;border-bottom:1px solid #0C3B2E}
 .calmida-marquee-track{display:inline-flex;align-items:center;gap:90px;animation:calmida-scroll 30s linear infinite;white-space:nowrap;height:38px}
 .calmida-marquee-track .marquee-part{display:inline-flex;align-items:center;gap:90px;white-space:nowrap;color:#fff;height:38px}
@@ -79,25 +78,26 @@ body.flow-active .calmida-marquee{display:none!important}
 .audio-box{width:min(100%,560px);margin:0 auto;padding:22px 16px 26px;background:#fff;border-top:1px solid #e4dac3;text-align:center}
 .audio-btn-wrap{position:relative;display:inline-block;padding:3px;border-radius:60px;background:#1a3c34}
 .audio-btn{position:relative;z-index:2;background:#1a3c34;color:#fff;border:none;padding:15px 26px;border-radius:50px;font-size:17px;cursor:pointer;font-weight:800;font-family:"Cairo",sans-serif;white-space:nowrap;display:inline-flex;align-items:center;gap:14px}
-.waveform{display:inline-flex;align-items:center;gap:3px;height:32px;direction:ltr}
-.waveform span{display:block;width:4px;background:#fff;border-radius:4px;height:10px;transform-origin:center;animation:waveBar 0.7s ease-in-out infinite;animation-play-state:paused}
-.audio-box.playing .waveform span{animation-play-state:running}
-.waveform span:nth-child(1){animation-delay:0s}
-.waveform span:nth-child(2){animation-delay:.1s}
-.waveform span:nth-child(3){animation-delay:.2s}
-.waveform span:nth-child(4){animation-delay:.05s}
-.waveform span:nth-child(5){animation-delay:.25s}
-.waveform span:nth-child(6){animation-delay:.15s}
-.waveform span:nth-child(7){animation-delay:.3s}
-.waveform span:nth-child(8){animation-delay:.1s}
-.waveform span:nth-child(9){animation-delay:.2s}
-.waveform span:nth-child(10){animation-delay:0s}
-.waveform span:nth-child(11){animation-delay:.15s}
-.waveform span:nth-child(12){animation-delay:.25s}
-.waveform span:nth-child(13){animation-delay:.05s}
-.waveform span:nth-child(14){animation-delay:.2s}
-.waveform span:nth-child(15){animation-delay:.1s}
+/* اهتزازات الصوت - ديما كيتحركو */
+.waveform{display:inline-flex;align-items:center;gap:3px;height:30px;direction:ltr}
+.waveform span{display:block;width:4px;background:#fff;border-radius:4px;height:26px;transform-origin:center;animation:waveBar 0.8s ease-in-out infinite !important;animation-play-state:running !important;will-change:transform}
+.waveform span:nth-child(1){animation-delay:0s;height:10px}
+.waveform span:nth-child(2){animation-delay:.08s;height:18px}
+.waveform span:nth-child(3){animation-delay:.16s;height:26px}
+.waveform span:nth-child(4){animation-delay:.04s;height:14px}
+.waveform span:nth-child(5){animation-delay:.24s;height:24px}
+.waveform span:nth-child(6){animation-delay:.12s;height:12px}
+.waveform span:nth-child(7){animation-delay:.3s;height:28px}
+.waveform span:nth-child(8){animation-delay:.08s;height:16px}
+.waveform span:nth-child(9){animation-delay:.2s;height:22px}
+.waveform span:nth-child(10){animation-delay:0s;height:10px}
+.waveform span:nth-child(11){animation-delay:.14s;height:20px}
+.waveform span:nth-child(12){animation-delay:.26s;height:26px}
+.waveform span:nth-child(13){animation-delay:.06s;height:12px}
+.waveform span:nth-child(14){animation-delay:.18s;height:22px}
+.waveform span:nth-child(15){animation-delay:.1s;height:16px}
 @keyframes waveBar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.audio-box.playing .waveform span{animation-duration:.45s !important}
 .audio-note{margin:10px 0 0;color:#756d5d;font-size:12px}
 .trust-strip{width:min(100%,560px);margin:0 auto;padding:16px 0;background:#f4efdf;overflow:hidden;text-align:center}
 .trust-title{margin:0 0 10px;color:#9a958a;font-size:11px;letter-spacing:3px;font-family:"Cairo",sans-serif;font-weight:700}
@@ -115,7 +115,6 @@ body.flow-active .calmida-marquee{display:none!important}
 </style>
 </head>
 <body>
-<!-- السنتا الفوق - الكتبة فالوسط -->
 <div class="calmida-marquee"><div class="calmida-marquee-track">
 <span class="marquee-part">
 <span class="marquee-item"><span class="marquee-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span> ضمان 30 يوم</span>
@@ -168,7 +167,8 @@ body.flow-active .calmida-marquee{display:none!important}
 <section class="image-panel"><img src="ingredients.jpg.png" alt="Ingredients" loading="lazy" decoding="async" width="560" height="700"></section>
 <section class="image-panel"><img src="guarantee.jpg.png" alt="Guarantee" loading="lazy" decoding="async" width="560" height="700"></section>
 
-<div class="audio-box" id="audioBox"><span class="audio-btn-wrap"><button class="audio-btn" id="audioBtn" type="button" onclick="playAudio()">سمع آراء الزبناء <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button></span><p class="audio-note">ورك على الزر و سمع</p><audio id="myAudio" preload="none"><source src="audio.mp3" type="audio/mpeg"></audio></div>
+<!-- AUDIO - الاهتزازات ديما كيتحركو -->
+<div class="audio-box" id="audioBox"><span class="audio-btn-wrap"><button class="audio-btn" id="audioBtn" type="button" onclick="playAudio()"><span id="audioText">سمع آراء الزبناء</span> <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button></span><p class="audio-note">ورك على الزر و سمع</p><audio id="myAudio" preload="none"><source src="audio.mp3" type="audio/mpeg"></audio></div>
 
 <section class="image-panel"><img src="faq.jpg.png" alt="FAQ" loading="lazy" decoding="async" width="560" height="700"></section>
 <footer class="site-footer"><a href="privacy.html">الخصوصية</a><a href="terms.html">شروط الخدمة</a><a href="returns.html">الاسترجاع</a><a href="shipping.html">التوصيل</a><p>© 2026 Calmida - جميع الحقوق محفوظة</p></footer>
@@ -217,8 +217,7 @@ document.getElementById("skipUpsell1").addEventListener("click",function(){showF
 document.getElementById("acceptUpsell2").addEventListener("click",function(){if(orderData)orderData.upsell2=true;submitOrder()});
 document.getElementById("skipUpsell2").addEventListener("click",submitOrder);
 let audioIsPlaying=false;
-function getWaveHTML(){ return '<span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>'; }
-function playAudio(){ const audio=document.getElementById("myAudio"); const btn=document.getElementById("audioBtn"); const box=document.getElementById("audioBox"); if(!audio) return; if(audioIsPlaying){ audio.pause(); btn.innerHTML="سمع آراء الزبناء " + getWaveHTML(); box.classList.remove("playing"); audioIsPlaying=false; } else { audio.play(); btn.innerHTML="⏸️ وقف الصوت " + getWaveHTML(); box.classList.add("playing"); audioIsPlaying=true; audio.onended=function(){ btn.innerHTML="سمع آراء الزبناء " + getWaveHTML(); box.classList.remove("playing"); audioIsPlaying=false; }; } }
+function playAudio(){ const audio=document.getElementById("myAudio"); const txt=document.getElementById("audioText"); const box=document.getElementById("audioBox"); if(!audio) return; if(audioIsPlaying){ audio.pause(); txt.textContent="سمع آراء الزبناء"; box.classList.remove("playing"); audioIsPlaying=false; } else { audio.play(); txt.textContent="⏸️ وقف الصوت"; box.classList.add("playing"); audioIsPlaying=true; audio.onended=function(){ txt.textContent="سمع آراء الزبناء"; box.classList.remove("playing"); audioIsPlaying=false; }; } }
 </script>
 </body>
 </html>
