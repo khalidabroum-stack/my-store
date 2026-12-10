@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4efdf">
+<meta name="description" content="Calmida - راحة أكثر لمفاصلك. التوصيل فابور والدفع عند الاستلام.">
 <link rel="icon" type="image/png" href="Untitled-1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.png" fetchpriority="high">
 <meta name="facebook-domain-verification" content="bgkidd2sclme0mit8cha65l5xetj88" />
 <title>Calmida | راحة أكثر لمفاصلك</title>
 <!-- Meta Pixel Code - Calmida -->
@@ -26,8 +31,15 @@ src="https://www.facebook.com/tr?id=2144265349814751&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <style>
 *{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
 img{max-width:100%}
+.calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;white-space:nowrap;padding:5px 0;direction:rtl;font-family:"Cairo",sans-serif;font-weight:800;font-size:12px;border-bottom:1px solid #0C3B2E}
+.calmida-marquee-track{display:inline-flex;gap:100px;animation:calmida-scroll 30s linear infinite;white-space:nowrap}
+.calmida-marquee-track .marquee-part{display:inline-flex;gap:100px;white-space:nowrap;color:#fff}
+.marquee-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:800;color:#fff}
+.marquee-icon{width:14px;height:14px;flex-shrink:0;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes calmida-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .image-panel{display:block;width:min(100%,560px);margin:0 auto;padding:0;background:#f4efdf;line-height:0}
 .image-panel img{display:block;width:100%;height:auto}
 .order-section{padding:18px 12px;background:linear-gradient(180deg,#f4efdf,#efe6d1)}
@@ -35,25 +47,19 @@ img{max-width:100%}
 .order-card h2{margin:0 0 5px;color:#174b37;font-size:26px;font-weight:800;line-height:1.4;text-align:center}
 .order-subtitle{margin:0 0 22px;color:#756d5d;font-size:14px;text-align:center}
 .form-grid{display:grid;grid-template-columns:1fr;gap:18px}
-.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:block;width:100%}
 .field label,.field-label{display:block;width:100%;margin:0 0 8px;color:#25392f;font-size:15px;font-weight:800;line-height:1.4;text-align:right;white-space:nowrap}
 .field input{display:block;width:100%;min-height:52px;padding:11px 12px;border:1.5px solid #d8cdb4;border-radius:12px;background:#fff;color:#25392f;font-size:15px;text-align:right;direction:rtl}
-.field input::placeholder{color:#9a958a}
 .field input:focus{border-color:#1d6848;box-shadow:0 0 0 3px rgba(29,104,72,.12);outline:none}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.offer-options{display:grid;gap:10px;overflow:visible}
-.offer-choice{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:11px 12px;border:1.5px solid #e1d8c6;border-radius:12px;background:#fff;color:#25392f;font:inherit;text-align:right;cursor:pointer;line-height:1.4;white-space:nowrap}
-.offer-choice[aria-checked="true"]{border:2px solid #1d6848;background:#f5faf6}
-.offer-choice.has-badge{margin-top:14px}
-.offer-name{font-size:14px;font-weight:800;white-space:nowrap}
-.offer-current-price{color:#174b37;font-size:15px;font-weight:900;white-space:nowrap}
-.offer-old-price{color:#7d827e;font-size:12px;text-decoration:line-through;white-space:nowrap}
-.offer-save{color:#23603c;font-size:11px;font-weight:700;white-space:nowrap}
-.offer-badge{padding:2px 7px;border-radius:999px;background:#e8f4eb;color:#23603c;font-size:11px;font-weight:700;white-space:nowrap}
-.offer-badge.popular{position:absolute;top:-11px;left:12px;padding:4px 10px;border:1px solid #c8e6cf;background:#d7eddd;color:#174b37;font-size:11px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.cta{display:inline-flex;min-height:58px;align-items:center;justify-content:center;gap:10px;padding:13px 25px;border:0;border-radius:14px;background:#174b37;color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer}
-.submit-order{width:100%;margin-top:4px}
+.field input.input-error{border-color:#D32F2F!important;box-shadow:0 0 0 3px rgba(211,47,47,.12)}
+.form-error{color:#D32F2F;font-size:13px;font-weight:700;text-align:center;margin-top:8px;display:none}
+.form-error.show{display:block}
+/* ===== فورم جديد بحال Joint Comfort ===== */
+.offer-choice-new{position:relative;display:flex;width:100%;padding:16px 14px;margin-bottom:14px;border:1.5px solid #e1d8c6;border-radius:14px;background:#fff;cursor:pointer;text-align:right;font-family:"Cairo",sans-serif}
+.offer-choice-new.selected{border:2px solid #1d6848;background:#f5faf6}
+.save-badge{position:absolute;top:-12px;right:14px;background:#0C3B2E;color:#fff;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.cta{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border:0;border-radius:12px;background:#174b37;color:#fff;font-size:15px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.submit-order{width:90%;margin:4px auto 0;display:flex}
 .privacy-note{margin:12px 0 0;color:#756d5d;font-size:11px;text-align:center}
 .flow-page{display:none;min-height:0;padding:8px 0 30px;background:#f8f4e9}
 .flow-page.active{display:block}
@@ -68,97 +74,324 @@ img{max-width:100%}
 .secondary-button{min-height:56px;padding:12px 18px;border:1px solid #e2dac7;border-radius:13px;background:#fff;color:#53616a;font-weight:800;cursor:pointer}
 .thanks-image{display:block;width:min(100% - 36px,560px);height:auto;margin:0 auto}
 .thanks-flow-message{margin:14px auto 0;color:#756d5d;text-align:center}
-.sticky-cta{position:fixed;z-index:10;display:flex;justify-content:center;right:0;bottom:0;left:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.sticky-cta{position:fixed;z-index:10;right:0;bottom:0;left:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#FDF8EE;border-top:1px solid #EDE6D3;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
 .sticky-cta.is-hidden,.sticky-cta[hidden],body.flow-active .sticky-cta{display:none}
-.sticky-inner{width:100%;pointer-events:auto}
-.sticky-cta .cta{display:flex;width:100%;min-height:56px;border-radius:0;font-size:18px}
-.sticky-caption{margin:3px 0 0;color:#174b37;font-size:12px;font-weight:700;text-align:center}
+body.flow-active .calmida-marquee{display:none!important}
+.sticky-inner{width:min(100%,560px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl}
+.sticky-text-block{text-align:right;line-height:1.3}
+.sticky-title{margin:0;color:#1E3A2F;font-size:19px;font-weight:800;font-family:"Cairo",sans-serif}
+.sticky-sub{margin:0;color:#6B6B6B;font-size:14px;font-weight:400;font-family:"Cairo",sans-serif}
+.sticky-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;background:#0C3B2E;color:#fff;font-size:18px;font-weight:800;font-family:"Cairo",sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.sticky-btn::after{content:"";position:absolute;top:0;left:130%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shineRTL 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes shineRTL{0%{left:130%}55%,100%{left:-80%}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #e6dcc2;border-radius:999px;background:#fff;color:#174b37;font-size:13px;font-weight:800}
+.audio-box{width:min(100%,560px);margin:0 auto;padding:22px 16px 26px;background:#fff;border-top:1px solid #e4dac3;text-align:center}
+.audio-btn-wrap{position:relative;display:inline-block;padding:3px;border-radius:60px;background:#1a3c34}
+.audio-btn{position:relative;z-index:2;background:#1a3c34;color:#fff;border:none;padding:15px 26px;border-radius:50px;font-size:17px;cursor:pointer;font-weight:800;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;white-space:nowrap;display:inline-flex;align-items:center;gap:14px;max-width:100%;line-height:1.2}
+.waveform{display:inline-flex;align-items:center;gap:2px;height:28px;direction:ltr}
+.waveform span{display:block;width:3px;background:#fff;border-radius:3px;animation:waveBar 0.9s ease-in-out infinite}
+@keyframes waveBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.audio-note{margin:10px 0 0;color:#756d5d;font-size:12px}
+.trust-strip{width:min(100%,560px);margin:0 auto;padding:16px 0;background:#f4efdf;overflow:hidden;text-align:center}
+.trust-title{margin:0 0 10px;color:#9a958a;font-size:11px;letter-spacing:3px;font-family:"Cairo",sans-serif;font-weight:700}
+.trust-viewport{overflow:hidden;direction:ltr}
+.trust-track{display:flex;gap:10px;width:max-content;animation:trustScroll 18s linear infinite}
+@keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.trust-card{flex:0 0 130px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 6px;background:#fff;border:1px solid #eee6d3;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.trust-card img{width:100%;height:42px;object-fit:contain}
+.trust-card span{font-size:10px;font-weight:800;color:#25392f;font-family:"Cairo",sans-serif;line-height:1.2}
+.site-footer{width:min(100%,560px);margin:0 auto;padding:22px 16px 30px;background:#f4efdf;text-align:center}
+.site-footer a{color:#25392f;text-decoration:none;font-size:14px;font-weight:700;margin:0 10px}
+.site-footer p{margin:8px 0 0;color:#756d5d;font-size:12px}
+@media(min-width:768px){
+  .image-panel,.trust-strip,.audio-box{width:min(100%,780px)}
+  .order-section{padding:22px 16px}
+  .order-card{width:min(100%,780px)}
+  .sticky-inner{width:min(100%,780px)}
+  .flow-card{width:min(100% - 32px,780px)}
+  .thanks-image{width:min(100% - 32px,780px)}
+  .site-footer{width:min(100%,780px)}
+}
+@media(min-width:1024px){
+  body{padding-bottom:84px}
+  .image-panel,.trust-strip,.audio-box{width:100%;max-width:1200px}
+  .order-section{width:100%;max-width:1200px;margin:0 auto;padding:28px 20px}
+  .order-card{width:min(100%,900px);padding:32px}
+  .sticky-inner{width:min(100%,1200px)}
+  .flow-card{width:min(100% - 40px,900px)}
+  .thanks-image{width:min(100% - 40px,900px)}
+  .trust-card{flex:0 0 160px;height:100px}
+  .trust-card img{height:52px}
+  .site-footer{width:100%;max-width:1200px}
+}
 </style>
 </head>
 <body>
+<div class="calmida-marquee">
+  <div class="calmida-marquee-track">
+    <span class="marquee-part">
+      <span class="marquee-item">✅ ضمان 30 يوم</span>
+      <span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span>
+      <span class="marquee-item">🚚 توصيل بالمجان</span>
+      <span class="marquee-item">🌿 طبيعي 100%</span>
+    </span>
+    <span class="marquee-part">
+      <span class="marquee-item">✅ ضمان 30 يوم</span>
+      <span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span>
+      <span class="marquee-item">🚚 توصيل بالمجان</span>
+      <span class="marquee-item">🌿 طبيعي 100%</span>
+    </span>
+  </div>
+</div>
 <div id="storefront">
 <main>
-<section class="image-panel"><img src="hero.png" alt="Calmida Hero" fetchpriority="high"></section>
+<section class="image-panel"><img src="hero.png" alt="Calmida Hero" fetchpriority="high" width="560" height="800" decoding="async"></section>
+
+<!-- ===== الفورم الجديد - اختيار العرض ===== -->
 <section class="image-panel order-section" id="order-after-hero">
-<form class="order-card order-form" id="orderForm">
-<h2>أكد الطلب ديالك دابا</h2>
-<p class="order-subtitle">اختار العرض وعمر المعلومات باش نتاصلو بيك نأكدو الطلب.</p>
-<div class="form-grid">
-<div class="form-row-2">
-<div class="field"><label for="full_name">الاسم الكامل</label><input id="full_name" name="full_name" type="text" placeholder="الاسم الكامل ديالك" required></div>
-<div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" type="tel" placeholder="06XXXXXXXX" required></div>
+<div class="order-card" id="offerPage">
+  <div style="background:#0C3B2E;color:#fff;padding:16px;border-radius:16px 16px 0 0;text-align:center;margin:-24px -18px 20px;">
+    <div style="font-size:13px;color:#e8c9a0;">الدفع عند الاستلام</div>
+    <h2 style="margin:2px 0 0;color:#fff;font-size:24px;">اطلب Calmida</h2>
+  </div>
+
+  <button class="offer-choice-new" type="button" data-value="1">
+    <span style="display:flex;justify-content:space-between;width:100%;align-items:center;text-align:right;">
+      <span><b style="font-size:18px;">عبوة واحدة</b><br><span style="font-size:13px;color:#666;">249 د.م. للعبوة<br>30 كبسولة</span></span>
+      <span style="font-weight:900;font-size:18px;">249.00 د.م.</span>
+    </span>
+  </button>
+
+  <button class="offer-choice-new selected" type="button" data-value="2">
+    <span class="save-badge">وفّر 181 درهم</span>
+    <span style="display:flex;justify-content:space-between;width:100%;align-items:center;text-align:right;">
+      <span><b style="font-size:18px;">عبوتان ✅</b><br><span style="font-size:13px;color:#666;">159,5 د.م. للعبوة<br>60 كبسولة</span></span>
+      <span style="font-weight:900;font-size:18px;">319.00 د.م.</span>
+    </span>
+  </button>
+
+  <button class="offer-choice-new" type="button" data-value="3">
+    <span class="save-badge">وفّر 251 درهم</span>
+    <span style="display:flex;justify-content:space-between;width:100%;align-items:center;text-align:right;">
+      <span><b style="font-size:18px;">ثلاث عبوات</b><br><span style="font-size:13px;color:#666;">133 د.م. للعبوة<br>90 كبسولة - أقل ثمن للعبوة</span></span>
+      <span style="font-weight:900;font-size:18px;">399.00 د.م.</span>
+    </span>
+  </button>
+
+  <div id="summaryBox" style="background:#eef3e6;padding:14px;border-radius:12px;text-align:center;margin:16px 0;">
+    <div style="font-weight:900;font-size:18px;">عبوتان • 319 درهم</div>
+    <div style="font-size:13px;color:#555;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div>
+  </div>
+
+  <button class="cta submit-order" id="goToInfoBtn" type="button" style="font-size:17px;">اطلب الآن - الدفع عند الاستلام</button>
 </div>
-<div class="field"><span class="field-label">🎁 ختار العرض ديالك</span>
-<select class="visually-hidden" id="main_qty" name="main_qty" required><option value="1">1 علبة — 269 درهم</option><option value="2" selected>2 علب — 349 درهم</option><option value="3">3 علب — 449 درهم</option></select>
-<div class="offer-options" role="radiogroup">
-<button class="offer-choice" type="button" role="radio" aria-checked="false" data-value="1"><span class="offer-name">1 علبة</span><span class="offer-current-price">269 درهم</span><span class="offer-old-price">350 درهم</span><span class="offer-save">وفر 81 درهم</span></button>
-<button class="offer-choice has-badge" type="button" role="radio" aria-checked="true" data-value="2"><span class="offer-badge popular">الأكثر طلبا</span><span class="offer-name">2 علب</span><span class="offer-current-price">349 درهم</span><span class="offer-old-price">500 درهم</span><span class="offer-save">وفر 151 درهم</span></button>
-<button class="offer-choice" type="button" role="radio" aria-checked="false" data-value="3"><span class="offer-name">3 علب</span><span class="offer-current-price">449 درهم</span><span class="offer-old-price">650 درهم</span><span class="offer-save">وفر 201 درهم</span></button>
+
+<div style="text-align:center; background:#fff; padding:20px; border:1px solid #e4dac3; border-radius:24px; margin:18px auto 0; width:min(100%,560px); box-shadow:0 16px 42px rgba(63,71,48,.1);">
+  <h2 style="margin:0 0 8px; color:#174b37; font-size:22px; font-weight:800;">علاش كتحس بالألم في الركبة؟</h2>
+  <img src="knee.gif" alt="المفصل" style="width:100%; max-width:260px; border-radius:16px; margin:12px 0; display:block; margin-left:auto; margin-right:auto;">
+  <p style="margin:0; font-size:16px; line-height:1.6; color:#25392f;">ملي كينقص السائل اللي بين المفاصل، العظم كيحك في العظم و كيجي الألم.<br><b>Calmida</b> كيعاون يرجع داك السائل و يخفف عليك.</p>
 </div>
-</div>
-<button class="cta submit-order" type="submit">اطلب الان و حس بالفرق</button>
-</div>
-<p class="privacy-note">التوصيل فابور · الدفع عند الاستلام</p>
-</form>
 </section>
-<section class="image-panel"><img src="problem.jpg.png" alt="Probleme" loading="lazy"></section>
-<section class="image-panel"><img src="hook.jpg.png" alt="Hook" loading="lazy"></section>
-<section class="image-panel"><img src="benefit1.png" alt="Benefit" loading="lazy"></section>
-<section class="image-panel"><img src="ingredients.jpg.png" alt="Ingredients" loading="lazy"></section>
-<section class="image-panel"><img src="guarantee.jpg.png" alt="Guarantee" loading="lazy"></section>
-<section class="image-panel"><img src="faq.jpg.png" alt="FAQ" loading="lazy"></section>
+
+<section class="image-panel"><img src="problem.jpg.png" alt="Probleme" loading="lazy" decoding="async" width="560" height="700"></section>
+<section class="image-panel"><img src="hook.jpg.png" alt="Hook" loading="lazy" decoding="async" width="560" height="700"></section>
+<section class="trust-strip">
+  <p class="trust-title">موثوق و مرخص</p>
+  <div class="trust-viewport"><div class="trust-track">
+    <div class="trust-card"><img src="onssa.webp" alt="ONSSA"><span>مرخص من ONSSA</span></div>
+    <div class="trust-card"><img src="halal.webp" alt="Halal"><span>حلال 100%</span></div>
+    <div class="trust-card"><img src="natural.webp" alt="Natural"><span>طبيعي 100%</span></div>
+    <div class="trust-card"><img src="onssa.webp" alt="ONSSA"><span>مرخص من ONSSA</span></div>
+    <div class="trust-card"><img src="halal.webp" alt="Halal"><span>حلال 100%</span></div>
+    <div class="trust-card"><img src="natural.webp" alt="Natural"><span>طبيعي 100%</span></div>
+  </div></div>
+</section>
+<section class="image-panel"><img src="benefit1.png" alt="Benefit" loading="lazy" decoding="async" width="560" height="700"></section>
+<section class="image-panel"><img src="ingredients.jpg.png" alt="Ingredients" loading="lazy" decoding="async" width="560" height="700"></section>
+<section class="image-panel"><img src="guarantee.jpg.png" alt="Guarantee" loading="lazy" decoding="async" width="560" height="700"></section>
+<div class="audio-box">
+  <span class="audio-btn-wrap"><button class="audio-btn" id="audioBtn" type="button" onclick="playAudio()">سمع آراء الزبناء <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button></span>
+  <p class="audio-note">ورك على الزر و سمع</p>
+  <audio id="myAudio" preload="none"><source src="audio.mp3" type="audio/mpeg"></audio>
+</div>
+<section class="image-panel"><img src="faq.jpg.png" alt="FAQ" loading="lazy" decoding="async" width="560" height="700"></section>
+<footer class="site-footer">
+  <a href="privacy.html">الخصوصية</a>
+  <a href="terms.html">شروط الخدمة</a>
+  <a href="returns.html">الاسترجاع</a>
+  <a href="shipping.html">التوصيل</a>
+  <p>© 2026 Calmida - جميع الحقوق محفوظة</p>
+</footer>
 </main>
 </div>
-<main class="flow-page" id="upsell1Page"><section class="flow-card"><span class="eyebrow">عرض إضافي خاص بيك</span><div class="upsell-image"><img src="apciel1.jpg.png" alt="زيت المفاصل"></div><h1>زيت Calmida</h1><p>زيدها للطلب ديالك باش ترتاح من الحريق ديال المفاصل</p><div class="upsell-price">بـ 99 درهم فقط، تهنا من الحريق قبل ما يزيد عليك الألم.</div><div class="upsell-actions"><button class="cta" id="acceptUpsell1" type="button">بغيت نرتاح ، زيدها ليا</button><button class="secondary-button" id="skipUpsell1" type="button">لا شكرا، دوز</button></div></section></main>
-<main class="flow-page" id="upsell2Page"><section class="flow-card"><span class="eyebrow">عرض إضافي خاص بيك</span><div class="upsell-image"><img src="apciel2.jpg.png" alt="مكمل العصب الوركي"></div><h1>هاد مكمل لي غادي اهنيك من سياتيك</h1><p>عرض إضافي للعناية براحة الظهر والرجل</p><div class="upsell-price">زيدو بـ 59 درهم فقط</div><div class="upsell-actions"><button class="cta" id="acceptUpsell2" type="button">بغيت نرتاح ، زيدها ليا</button><button class="secondary-button" id="skipUpsell2" type="button">لا شكرا، دوز</button></div></section></main>
-<main class="flow-page" id="thanksPage"><img class="thanks-image" src="thanks.jpg.png" alt="شكرا"><p class="thanks-flow-message" id="thanksMessage"></p></main>
-<div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><a class="cta" href="#order-after-hero">اطلب الان و حس بالفرق ←</a><p class="sticky-caption">ورك هنا و حس بالفرق</p></div></div>
+
+<!-- ===== صفحة المعلومات - غير الاسم و الهاتف ===== -->
+<div id="infoPage" style="display:none; position:fixed; inset:0; z-index:100; background:rgba(0,0,0,0.45); padding:16px; overflow:auto; direction:rtl;">
+  <div style="max-width:520px; margin:20px auto; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.25);">
+    <div style="background:#0C3B2E; color:#fff; padding:18px 20px 22px; text-align:center;">
+      <div style="font-size:14px; color:#e8c9a0;">الدفع عند الاستلام</div>
+      <div style="font-size:22px; font-weight:900;">اطلب Calmida</div>
+    </div>
+    <form id="orderFormInfo" style="padding:22px 18px;">
+      <h2 style="margin:0 0 18px; text-align:center; font-size:22px; font-weight:900;">🛍️ أكمل طلبك</h2>
+      <div style="position:relative; margin-bottom:14px;">
+        <input id="full_name" name="full_name" type="text" placeholder="الاسم الكامل" required autocomplete="name" style="width:100%; height:56px; padding:0 16px 0 60px; border:1.5px solid #e8e2d3; border-radius:16px; font-size:16px; text-align:right; outline:none;">
+        <span style="position:absolute; left:8px; top:8px; width:40px; height:40px; background:#f4f1e6; border-radius:10px; display:grid; place-items:center; font-size:20px;">👤</span>
+      </div>
+      <div style="position:relative; margin-bottom:18px;">
+        <input id="phone" name="phone" type="tel" placeholder="رقم الهاتف" required autocomplete="tel" style="width:100%; height:56px; padding:0 16px 0 60px; border:1.5px solid #e8e2d3; border-radius:16px; font-size:16px; text-align:right; outline:none;">
+        <span style="position:absolute; left:8px; top:8px; width:40px; height:40px; background:#f4f1e6; border-radius:10px; display:grid; place-items:center; font-size:20px;">📞</span>
+      </div>
+      <p id="formError" class="form-error"></p>
+      <div id="summaryBoxInfo" style="background:#eef3e6; padding:14px; border-radius:12px; text-align:center; margin-bottom:16px;">
+        <div style="font-weight:900; font-size:18px;">عبوتان • 319 درهم</div>
+        <div style="font-size:13px; color:#555;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div>
+      </div>
+      <button type="submit" style="width:100%; min-height:56px; border:0; border-radius:999px; background:#0C3B2E; color:#fff; font-size:18px; font-weight:900; cursor:pointer;">تأكيد الطلب - الدفع عند الاستلام</button>
+    </form>
+    <div style="background:#f8f4e9; padding:14px; text-align:center; font-size:14px; color:#333; border-top:1px solid #eee;">🔒 الدفع عند الاستلام</div>
+    <button onclick="document.getElementById('infoPage').style.display='none'" style="display:block;margin:10px auto 14px;background:none;border:0;color:#555;cursor:pointer;font-weight:700;">◀ بغيتي تصحح العنوان؟ رجع</button>
+  </div>
+</div>
+
+<main class="flow-page" id="upsell1Page"><section class="flow-card"><span class="eyebrow">عرض إضافي خاص بيك</span><div class="upsell-image"><img src="apciel1.jpg.png" alt="زيت المفاصل" loading="lazy" decoding="async" width="340" height="340"></div><h1>زيت Calmida</h1><p>زيدها للطلب ديالك باش ترتاح من الحريق ديال المفاصل</p><div class="upsell-price">بـ 99 درهم فقط، تهنا من الحريق قبل ما يزيد عليك الألم.</div><div class="upsell-actions"><button class="cta" id="acceptUpsell1" type="button">بغيت نرتاح ، زيدها ليا</button><button class="secondary-button" id="skipUpsell1" type="button">لا شكرا، دوز</button></div></section></main>
+<main class="flow-page" id="upsell2Page"><section class="flow-card"><span class="eyebrow">عرض إضافي خاص بيك</span><div class="upsell-image"><img src="apciel2.jpg.png" alt="مكمل العصب الوركي" loading="lazy" decoding="async" width="340" height="340"></div><h1>هاد مكمل لي غادي اهنيك من سياتيك</h1><p>عرض إضافي للعناية براحة الظهر والرجل</p><div class="upsell-price">زيدو بـ 59 درهم فقط</div><div class="upsell-actions"><button class="cta" id="acceptUpsell2" type="button">بغيت نرتاح ، زيدها ليا</button><button class="secondary-button" id="skipUpsell2" type="button">لا شكرا، دوز</button></div></section></main>
+<main class="flow-page" id="thanksPage"><img class="thanks-image" src="thanks.jpg.png" alt="شكرا" loading="lazy" decoding="async" width="560" height="400"><p class="thanks-flow-message" id="thanksMessage"></p></main>
+<div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><div class="sticky-text-block"><p class="sticky-title">راحة المفاصل</p><p class="sticky-sub">الدفع عند الاستلام</p></div><a class="sticky-btn" href="#order-after-hero">اطلب الآن</a></div></div>
+
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbz1gpxtDFdH9GNXtAvFyldhxrfHHDuxOe_UOM33M0sB5-2p8Tt0uErgN3NQxyW5jz9N/exec";
 let orderData=null;
+let selectedQty=2;
+const prices={1:249,2:319,3:399};
+const labels={1:'عبوة واحدة • 249 درهم',2:'عبوتان • 319 درهم',3:'ثلاث عبوات • 399 درهم'};
+function makeEventId(){ return 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2,9); }
+function sendCAPI(eventName, value, phone, name, eventId){
+  try{
+    var fbp = (document.cookie.match(/_fbp=([^;]+)/) || [])[1] || '';
+    var fbc = (document.cookie.match(/_fbc=([^;]+)/) || [])[1] || '';
+    var testCode = new URLSearchParams(window.location.search).get('test_event_code') || '';
+    fetch('/api/capi', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:eventName,event_id:eventId,test_event_code:testCode||undefined,user_data:{ph:phone?phone.replace(/[^0-9]/g,''):undefined,fn:name||undefined,fbp:fbp||undefined,fbc:fbc||undefined},custom_data:{value:value,currency:'MAD'}})}).catch(()=>{});
+  }catch(e){}
+}
+function showFormError(msg,input){
+  var el=document.getElementById("formError");
+  el.textContent=msg; el.classList.add("show"); el.style.display="block";
+  if(input){input.classList.add("input-error"); input.focus();}
+  return false;
+}
+function clearFormError(){
+  var el=document.getElementById("formError"); if(!el) return;
+  el.textContent=""; el.classList.remove("show"); el.style.display="none";
+  document.getElementById("full_name").classList.remove("input-error");
+  document.getElementById("phone").classList.remove("input-error");
+}
+function validateName(raw){
+  var name=(raw||"").trim().replace(/\s+/g," ");
+  var nameInput=document.getElementById("full_name");
+  if(!name) return showFormError("عافاك كتب الاسم ديالك",nameInput);
+  var low=name.toLowerCase();
+  var bad=["test","tst","azerty","qwerty","xxxx","aaaa","zzzz","123","000","111","abcdef","test123","nom","prenom","name","hello","hi","salut","salam","ok","oui","non","test test"];
+  if(bad.indexOf(low)>-1) return showFormError("عافاك كتب الاسم الحقيقي ديالك، ماشي test",nameInput);
+  if(/(.)\1{3,}/.test(low.replace(/\s/g,""))) return showFormError("عافاك كتب الاسم الحقيقي ديالك",nameInput);
+  if(!/^[A-Za-z\u0600-\u06FF'’\-\s]+$/.test(name)) return showFormError("الاسم خاصو يكون غير حروف، بلا أرقام",nameInput);
+  if(name.length<3) return showFormError("الاسم قصير بزاف، كتب الاسم ديالك",nameInput);
+  var parts=name.split(" ").filter(function(p){return p.length>0});
+  if(parts.length>2) return showFormError("عافاك كتب الاسم و الكنية فقط",nameInput);
+  if(parts.some(function(p){return p.length<2})) return showFormError("عافاك كتب الاسم صحيح",nameInput);
+  return name;
+}
+function validatePhone(raw){
+  var phoneInput=document.getElementById("phone");
+  var p=(raw||"").toString().trim(); p=p.replace(/[^0-9]/g,"");
+  if(!p) return showFormError("عافاك كتب رقم الهاتف ديالك",phoneInput);
+  if(p.length===12 && p.indexOf("212")===0) p="0"+p.slice(3);
+  if(p.length===9 && /^[567]/.test(p)) p="0"+p;
+  if(!/^0[567]\d{8}$/.test(p)) return showFormError("الرقم غالط، كتب نمرة مغربية بحال 0612345678",phoneInput);
+  var digits=p.slice(1);
+  if(/^(\d)\1{8}$/.test(digits)) return showFormError("هاد النمرة ماشي حقيقية، كتب النمرة ديالك الصحيحة",phoneInput);
+  if(digits==="123456789"||digits==="12345678") return showFormError("هاد النمرة ماشي حقيقية",phoneInput);
+  return p;
+}
 const stickyCta=document.getElementById("stickyCta");
 const orderFormSection=document.getElementById("order-after-hero");
-const offerChoices=Array.from(document.querySelectorAll(".offer-choice"));
-offerChoices.forEach(function(choice){choice.addEventListener("click",function(){document.getElementById("main_qty").value=choice.dataset.value;offerChoices.forEach(function(item){item.setAttribute("aria-checked",String(item===choice))});});});
+// اختيار العرض
+document.querySelectorAll(".offer-choice-new").forEach(function(choice){
+  choice.addEventListener("click",function(){
+    document.querySelectorAll(".offer-choice-new").forEach(function(item){item.classList.remove("selected")});
+    choice.classList.add("selected");
+    selectedQty=Number(choice.dataset.value);
+    document.getElementById("summaryBox").innerHTML=`<div style="font-weight:900;font-size:18px;">${labels[selectedQty]}</div><div style="font-size:13px;color:#555;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div>`;
+    document.getElementById("summaryBoxInfo").innerHTML=`<div style="font-weight:900;font-size:18px;">${labels[selectedQty]}</div><div style="font-size:13px;color:#555;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div>`;
+  });
+});
+// دوز لصفحة المعلومات
+document.getElementById("goToInfoBtn").addEventListener("click",function(){
+  document.getElementById("infoPage").style.display="block";
+  document.body.style.overflow="hidden";
+  if(window.fbq){ fbq('track','InitiateCheckout',{value:prices[selectedQty],currency:'MAD',content_name:'Calmida Checkout'}); }
+});
 const stickyObserver=new IntersectionObserver(function(entries){stickyCta.classList.toggle("is-hidden",entries[0].intersectionRatio>=0.35)},{threshold:[0,0.35]});
 stickyObserver.observe(orderFormSection);
 stickyCta.querySelector("a").addEventListener("click",function(e){e.preventDefault();orderFormSection.scrollIntoView({behavior:"smooth"})});
-function showFlow(id){document.getElementById("storefront").hidden=true;document.getElementById("stickyCta").hidden=true;document.body.classList.add("flow-active");document.querySelectorAll(".flow-page").forEach(function(p){p.classList.toggle("active",p.id===id)});window.scrollTo({top:0})}
-function getBasePrice(qty){const base={1:269,2:349,3:449};return base[qty]||349;}
+function showFlow(id){
+  document.getElementById("infoPage").style.display="none";
+  document.body.style.overflow="";
+  document.getElementById("storefront").hidden=true;
+  document.getElementById("stickyCta").hidden=true;
+  document.body.classList.add("flow-active");
+  document.querySelectorAll(".flow-page").forEach(function(p){p.classList.toggle("active",p.id===id)});
+  window.scrollTo({top:0})
+}
+function getBasePrice(qty){const base={1:249,2:319,3:399};return base[qty]||319;}
 function submitOrder(){
   if(!orderData){document.getElementById("thanksMessage").textContent="عمر الفورم الرئيسي باش تكمل الطلب.";showFlow("thanksPage");return}
-  const base={1:269,2:349,3:449};
+  const base={1:249,2:319,3:399};
   orderData.sku="articulaire-comp30 / joint-oil / sciatica";
   orderData.qte=[orderData.main_qty,orderData.upsell1?1:0,orderData.upsell2?1:0].join("/");
   orderData.price=base[orderData.main_qty]+(orderData.upsell1?99:0)+(orderData.upsell2?59:0);
   const m=document.getElementById("thanksMessage");
   m.textContent="كنسجلو الطلب ديالك...";
   showFlow("thanksPage");
-  if(window.fbq){
-    fbq('track','Purchase',{value:orderData.price,currency:'MAD',content_name:'Calmida Order',content_type:'product'});
-  }
+  const purchaseId = makeEventId();
+  if(window.fbq){ fbq('track','Purchase',{value:orderData.price,currency:'MAD',content_name:'Calmida Purchase'}, {eventID: purchaseId}); }
+  sendCAPI('Purchase', orderData.price, orderData.phone, orderData.full_name, purchaseId);
   fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).then(function(){m.textContent="توصلنا بطلبك، غادي نتاصلو بيك باش نأكدوه. شكراً!"}).catch(function(){m.textContent="ما قدرناش نرسلو الطلب دابا."});
 }
-document.querySelectorAll(".order-form").forEach(function(form){form.addEventListener("submit",function(e){
+document.getElementById("orderFormInfo").addEventListener("submit",function(e){
   e.preventDefault();
-  if(!this.reportValidity())return;
+  clearFormError();
   const fd=new FormData(this);
-  const qty=Number(fd.get("main_qty"));
+  var validName=validateName(fd.get("full_name"));
+  if(!validName) return;
+  var validPhone=validatePhone(fd.get("phone"));
+  if(!validPhone) return;
+  const qty=selectedQty;
   const price=getBasePrice(qty);
-  orderData={full_name:fd.get("full_name"),phone:fd.get("phone"),main_qty:qty,upsell1:false,upsell2:false};
-  // TRACK: Client 3mer form - hada howa l-important
+  orderData={full_name:validName,phone:validPhone,main_qty:qty,upsell1:false,upsell2:false};
+  const leadId = makeEventId();
+  const checkoutId = makeEventId();
   if(window.fbq){
-    fbq('track','Lead',{value:price,currency:'MAD',content_name:'Calmida Lead'});
-    fbq('track','InitiateCheckout',{value:price,currency:'MAD',content_name:'Calmida Checkout'});
+    fbq('track','Lead',{value:price,currency:'MAD',content_name:'Calmida Lead'}, {eventID: leadId});
+    fbq('track','InitiateCheckout',{value:price,currency:'MAD',content_name:'Calmida Checkout'}, {eventID: checkoutId});
     fbq('track','CompleteRegistration',{value:price,currency:'MAD'});
   }
+  sendCAPI('Lead', price, validPhone, validName, leadId);
+  sendCAPI('InitiateCheckout', price, validPhone, validName, checkoutId);
   showFlow("upsell1Page")
-});});
+});
 document.getElementById("acceptUpsell1").addEventListener("click",function(){if(orderData)orderData.upsell1=true;showFlow("upsell2Page")});
 document.getElementById("skipUpsell1").addEventListener("click",function(){showFlow("upsell2Page")});
 document.getElementById("acceptUpsell2").addEventListener("click",function(){if(orderData)orderData.upsell2=true;submitOrder()});
 document.getElementById("skipUpsell2").addEventListener("click",submitOrder);
+let audioIsPlaying = false;
+function playAudio(){
+  const audio = document.getElementById("myAudio");
+  const btn = document.getElementById("audioBtn");
+  if(!audio) return;
+  if(audioIsPlaying){ audio.pause(); btn.innerHTML = "سمع آراء الزبناء <span class=\"waveform\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>"; audioIsPlaying = false; }
+  else { audio.play(); btn.innerHTML = "⏸️ وقف الصوت"; audioIsPlaying = true; audio.onended = function(){ btn.innerHTML = "سمع آراء الزبناء <span class=\"waveform\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>"; audioIsPlaying = false; }; }
+}
 </script>
 </body>
 </html>
