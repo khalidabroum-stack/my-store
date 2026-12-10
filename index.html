@@ -157,19 +157,15 @@ body.flow-active .calmida-marquee{display:none!important}
   <div id="summaryBox" style="background:#eef3e6;padding:16px 12px;border-radius:12px;text-align:center;margin:16px 0;line-height:1.6;clear:both;"><div style="font-weight:900;font-size:18px;line-height:1.5;">عبوتان • 319 درهم</div><div style="font-size:13px;color:#555;line-height:1.5;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div></div>
   <button class="cta submit-order" id="goToInfoBtn" type="button" style="font-size:17px;">اطلب الآن - الدفع عند الاستلام</button>
 </div>
-<!-- غير السؤال فوق GIF -->
 <div class="q-box"><h2>علاش كتحس بالألم في الركبة؟</h2></div>
 </section>
 
-<!-- GIF / الفيديو -->
 <section style="padding:14px 10px 6px;background:#f4efdf;display:flex;justify-content:center;">
   <video src="video1.mp4" controls autoplay muted loop playsinline preload="metadata" style="width:280px;max-width:75%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;background:#f4efdf;"></video>
 </section>
 
-<!-- الجواب نيشان تحت GIF - ماشي تحت التصويرة -->
 <section style="padding:8px 12px 14px;background:#f4efdf;"><div class="a-box"><p>ملي كينقص السائل اللي بين المفاصل، العظم كيحك في العظم و كيجي الألم.<br><b>Calmida</b> كيعاون يرجع داك السائل و يخفف عليك.</p></div></section>
 
-<!-- عاد من بعد التصويرة -->
 <section class="image-panel clickable" data-to-form="1"><img src="problem.jpg.png" alt="Probleme" loading="lazy" decoding="async" width="560" height="700"></section>
 <section class="image-panel clickable" data-to-form="1"><img src="hook.jpg.png" alt="Hook" loading="lazy" decoding="async" width="560" height="700"></section>
 
@@ -189,7 +185,7 @@ body.flow-active .calmida-marquee{display:none!important}
 <div class="audio-box" id="audioBox"><span class="audio-btn-wrap"><button class="audio-btn" id="audioBtn" type="button" onclick="playAudio()"><span id="audioText">سمع آراء الزبناء</span> <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button></span><p class="audio-note">ورك على الزر و سمع</p><audio id="myAudio" preload="none"><source src="audio.mp3" type="audio/mpeg"></audio></div>
 
 <section class="image-panel clickable" data-to-form="1"><img src="faq.jpg.png" alt="FAQ" loading="lazy" decoding="async" width="560" height="700"></section>
-<div class="img-cta"><button type="button" onclick="openOrderForm()">🛒 اختار العرض ديالك واطلب دابا</button></div>
+<div class="img-cta"><button type="button" onclick="goToOffer()">🛒 اختار العرض ديالك واطلب دابا</button></div>
 
 <footer class="site-footer"><a href="privacy.html">الخصوصية</a><a href="terms.html">شروط الخدمة</a><a href="returns.html">الاسترجاع</a><a href="shipping.html">التوصيل</a><p>© 2026 Calmida - جميع الحقوق محفوظة</p></footer>
 </main></div>
@@ -224,12 +220,13 @@ function clearFormError(){ var el=document.getElementById("formError"); if(!el) 
 function validateName(raw){ var name=(raw||"").trim().replace(/\s+/g," "); var nameInput=document.getElementById("full_name"); if(!name) return showFormError("عافاك كتب الاسم ديالك",nameInput); var low=name.toLowerCase(); var bad=["test","tst","azerty","qwerty","xxxx","aaaa","zzzz","123","000","111","abcdef","test123","nom","prenom","name","hello","hi","salut","salam","ok","oui","non","test test"]; if(bad.indexOf(low)>-1) return showFormError("عافاك كتب الاسم الحقيقي ديالك، ماشي test",nameInput); if(/(.)\1{3,}/.test(low.replace(/\s/g,""))) return showFormError("عافاك كتب الاسم الحقيقي ديالك",nameInput); if(!/^[A-Za-z\u0600-\u06FF'’\-\s]+$/.test(name)) return showFormError("الاسم خاصو يكون غير حروف، بلا أرقام",nameInput); if(name.length<3) return showFormError("الاسم قصير بزاف، كتب الاسم ديالك",nameInput); var parts=name.split(" ").filter(function(p){return p.length>0}); if(parts.length>2) return showFormError("عافاك كتب الاسم و الكنية فقط",nameInput); if(parts.some(function(p){return p.length<2})) return showFormError("عافاك كتب الاسم صحيح",nameInput); return name; }
 function validatePhone(raw){ var phoneInput=document.getElementById("phone"); var p=(raw||"").toString().trim(); p=p.replace(/[^0-9]/g,""); if(!p) return showFormError("عافاك كتب رقم الهاتف ديالك",phoneInput); if(p.length===12 && p.indexOf("212")===0) p="0"+p.slice(3); if(p.length===9 && /^[567]/.test(p)) p="0"+p; if(!/^0[567]\d{8}$/.test(p)) return showFormError("الرقم غالط، كتب نمرة مغربية بحال 0612345678",phoneInput); var digits=p.slice(1); if(/^(\d)\1{8}$/.test(digits)) return showFormError("هاد النمرة ماشي حقيقية، كتب النمرة ديالك الصحيحة",phoneInput); return p; }
 function openOrderForm(){ document.getElementById("infoPage").style.display="block"; document.body.style.overflow="hidden"; if(window.fbq){ fbq('track','InitiateCheckout',{value:prices[selectedQty],currency:'MAD',content_name:'Calmida Checkout'}); } setTimeout(function(){ var n=document.getElementById("full_name"); if(n) n.focus(); },100); }
+function goToOffer(){ var el=document.getElementById("order-after-hero"); if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); } }
 const stickyCta=document.getElementById("stickyCta"); const orderFormSection=document.getElementById("order-after-hero");
 document.querySelectorAll(".offer-choice-new").forEach(function(choice){ choice.addEventListener("click",function(){ document.querySelectorAll(".offer-choice-new").forEach(function(item){item.classList.remove("selected")}); choice.classList.add("selected"); selectedQty=Number(choice.dataset.value); document.getElementById("summaryBox").innerHTML=`<div style="font-weight:900;font-size:18px;line-height:1.5;">${labels[selectedQty]}</div><div style="font-size:13px;color:#555;line-height:1.5;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div>`; document.getElementById("summaryBoxInfo").innerHTML=`<div style="font-weight:900;font-size:18px;line-height:1.5;">${labels[selectedQty]}</div><div style="font-size:13px;color:#555;line-height:1.5;">التوصيل مجاني داخل المغرب • الدفع عند الاستلام</div>`; }); });
 document.getElementById("goToInfoBtn").addEventListener("click",openOrderForm);
-document.querySelectorAll(".image-panel.clickable").forEach(function(panel){ panel.addEventListener("click",openOrderForm); });
+document.querySelectorAll(".image-panel.clickable").forEach(function(panel){ panel.addEventListener("click",goToOffer); });
 const stickyObserver=new IntersectionObserver(function(entries){stickyCta.classList.toggle("is-hidden",entries[0].intersectionRatio>=0.35)},{threshold:[0,0.35]}); stickyObserver.observe(orderFormSection);
-stickyCta.querySelector("a").addEventListener("click",function(e){e.preventDefault();openOrderForm()});
+stickyCta.querySelector("a").addEventListener("click",function(e){e.preventDefault();goToOffer()});
 function showFlow(id){ document.getElementById("infoPage").style.display="none"; document.body.style.overflow=""; document.getElementById("storefront").hidden=true; document.getElementById("stickyCta").hidden=true; document.body.classList.add("flow-active"); document.querySelectorAll(".flow-page").forEach(function(p){p.classList.toggle("active",p.id===id)}); window.scrollTo({top:0}) }
 function getBasePrice(qty){const base={1:249,2:319,3:399};return base[qty]||319;}
 function submitOrder(){ if(!orderData){document.getElementById("thanksMessage").textContent="عمر الفورم الرئيسي باش تكمل الطلب.";showFlow("thanksPage");return} const base={1:249,2:319,3:399}; orderData.sku="articulaire-comp30 / joint-oil / sciatica"; orderData.qte=[orderData.main_qty,orderData.upsell1?1:0,orderData.upsell2?1:0].join("/"); orderData.price=base[orderData.main_qty]+(orderData.upsell1?99:0)+(orderData.upsell2?59:0); const m=document.getElementById("thanksMessage"); m.textContent="كنسجلو الطلب ديالك..."; showFlow("thanksPage"); const purchaseId=makeEventId(); if(window.fbq){ fbq('track','Purchase',{value:orderData.price,currency:'MAD',content_name:'Calmida Purchase'}, {eventID: purchaseId}); } sendCAPI('Purchase', orderData.price, orderData.phone, orderData.full_name, purchaseId); fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).then(function(){m.textContent="توصلنا بطلبك، غادي نتاصلو بيك باش نأكدوه. شكراً!"}).catch(function(){m.textContent="ما قدرناش نرسلو الطلب دابا."}); }
