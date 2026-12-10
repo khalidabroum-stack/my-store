@@ -30,10 +30,12 @@ fbq('track', 'PageView');
 html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
 img{max-width:100%}
-.calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;white-space:nowrap;padding:5px 0;direction:rtl;font-family:"Cairo",sans-serif;font-weight:800;font-size:12px;border-bottom:1px solid #0C3B2E}
+.calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;direction:rtl;font-family:"Cairo",sans-serif;font-weight:800;font-size:12px;border-bottom:1px solid #0C3B2E}
 .calmida-marquee-track{display:inline-flex;gap:100px;animation:calmida-scroll 30s linear infinite;white-space:nowrap}
 .calmida-marquee-track .marquee-part{display:inline-flex;gap:100px;white-space:nowrap;color:#fff}
 .marquee-item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:800;color:#fff}
+.marquee-icon{display:inline-grid;place-items:center;width:22px;height:22px;min-width:22px;border:1.5px solid #fff;border-radius:50%;color:#fff;font-size:12px;font-weight:900;line-height:1;background:transparent}
+.marquee-icon-check{border-radius:6px}
 @keyframes calmida-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .image-panel{display:block;width:min(100%,560px);margin:0 auto;padding:0;background:#f4efdf;line-height:0}
 .image-panel img{display:block;width:100%;height:auto}
@@ -112,7 +114,8 @@ body.flow-active .calmida-marquee{display:none!important}
 </style>
 </head>
 <body>
-<div class="calmida-marquee"><div class="calmida-marquee-track"><span class="marquee-part"><span class="marquee-item">✅ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي 100%</span></span><span class="marquee-part"><span class="marquee-item">✅ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي 100%</span></span></div></div>
+<!-- السنتا الفوق - ايموجي بيضين ماشي ملونين -->
+<div class="calmida-marquee"><div class="calmida-marquee-track"><span class="marquee-part"><span class="marquee-item"><span class="marquee-icon marquee-icon-check">✓</span> ضمان 30 يوم</span><span class="marquee-item"><span class="marquee-icon">$</span> الخلاص حتى توصلك السلعة</span><span class="marquee-item"><span class="marquee-icon">→</span> توصيل بالمجان</span><span class="marquee-item"><span class="marquee-icon">✦</span> طبيعي 100%</span></span><span class="marquee-part"><span class="marquee-item"><span class="marquee-icon marquee-icon-check">✓</span> ضمان 30 يوم</span><span class="marquee-item"><span class="marquee-icon">$</span> الخلاص حتى توصلك السلعة</span><span class="marquee-item"><span class="marquee-icon">→</span> توصيل بالمجان</span><span class="marquee-item"><span class="marquee-icon">✦</span> طبيعي 100%</span></span></div></div>
 <div id="storefront"><main>
 <section class="image-panel"><img src="hero.png" alt="Calmida Hero" fetchpriority="high" width="560" height="800" decoding="async"></section>
 
@@ -138,7 +141,6 @@ body.flow-active .calmida-marquee{display:none!important}
 <section class="image-panel"><img src="problem.jpg.png" alt="Probleme" loading="lazy" decoding="async" width="560" height="700"></section>
 <section class="image-panel"><img src="hook.jpg.png" alt="Hook" loading="lazy" decoding="async" width="560" height="700"></section>
 
-<!-- SINTA B TSAWR DYALEK - ONSSA / HALAL / NATURAL -->
 <section class="trust-strip"><p class="trust-title">موثوق و مرخص</p><div class="trust-viewport"><div class="trust-track">
 <div class="trust-card"><img src="onssa.webp" alt="ONSSA"><span>مرخص من ONSSA</span></div>
 <div class="trust-card"><img src="halal.webp" alt="Halal"><span>حلال 100%</span></div>
