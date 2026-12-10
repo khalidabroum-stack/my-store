@@ -76,9 +76,26 @@ body.flow-active .calmida-marquee{display:none!important}
 .audio-box{width:min(100%,560px);margin:0 auto;padding:22px 16px 26px;background:#fff;border-top:1px solid #e4dac3;text-align:center}
 .audio-btn-wrap{position:relative;display:inline-block;padding:3px;border-radius:60px;background:#1a3c34}
 .audio-btn{position:relative;z-index:2;background:#1a3c34;color:#fff;border:none;padding:15px 26px;border-radius:50px;font-size:17px;cursor:pointer;font-weight:800;font-family:"Cairo",sans-serif;white-space:nowrap;display:inline-flex;align-items:center;gap:14px}
-.waveform{display:inline-flex;align-items:center;gap:2px;height:28px;direction:ltr}
-.waveform span{display:block;width:3px;background:#fff;border-radius:3px;animation:waveBar 0.9s ease-in-out infinite}
-@keyframes waveBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+/* اهتزازات الصوت */
+.waveform{display:inline-flex;align-items:center;gap:3px;height:32px;direction:ltr}
+.waveform span{display:block;width:4px;background:#fff;border-radius:4px;height:10px;transform-origin:center;animation:waveBar 0.7s ease-in-out infinite;animation-play-state:paused}
+.audio-box.playing .waveform span{animation-play-state:running}
+.waveform span:nth-child(1){animation-delay:0s}
+.waveform span:nth-child(2){animation-delay:.1s}
+.waveform span:nth-child(3){animation-delay:.2s}
+.waveform span:nth-child(4){animation-delay:.05s}
+.waveform span:nth-child(5){animation-delay:.25s}
+.waveform span:nth-child(6){animation-delay:.15s}
+.waveform span:nth-child(7){animation-delay:.3s}
+.waveform span:nth-child(8){animation-delay:.1s}
+.waveform span:nth-child(9){animation-delay:.2s}
+.waveform span:nth-child(10){animation-delay:0s}
+.waveform span:nth-child(11){animation-delay:.15s}
+.waveform span:nth-child(12){animation-delay:.25s}
+.waveform span:nth-child(13){animation-delay:.05s}
+.waveform span:nth-child(14){animation-delay:.2s}
+.waveform span:nth-child(15){animation-delay:.1s}
+@keyframes waveBar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 .audio-note{margin:10px 0 0;color:#756d5d;font-size:12px}
 .trust-strip{width:min(100%,560px);margin:0 auto;padding:16px 0;background:#f4efdf;overflow:hidden;text-align:center}
 .trust-title{margin:0 0 10px;color:#9a958a;font-size:11px;letter-spacing:3px;font-family:"Cairo",sans-serif;font-weight:700}
@@ -125,7 +142,10 @@ body.flow-active .calmida-marquee{display:none!important}
 <section class="image-panel"><img src="benefit1.png" alt="Benefit" loading="lazy" decoding="async" width="560" height="700"></section>
 <section class="image-panel"><img src="ingredients.jpg.png" alt="Ingredients" loading="lazy" decoding="async" width="560" height="700"></section>
 <section class="image-panel"><img src="guarantee.jpg.png" alt="Guarantee" loading="lazy" decoding="async" width="560" height="700"></section>
-<div class="audio-box"><span class="audio-btn-wrap"><button class="audio-btn" id="audioBtn" type="button" onclick="playAudio()">سمع آراء الزبناء <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button></span><p class="audio-note">ورك على الزر و سمع</p><audio id="myAudio" preload="none"><source src="audio.mp3" type="audio/mpeg"></audio></div>
+
+<!-- AUDIO مع اهتزازات -->
+<div class="audio-box" id="audioBox"><span class="audio-btn-wrap"><button class="audio-btn" id="audioBtn" type="button" onclick="playAudio()">سمع آراء الزبناء <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button></span><p class="audio-note">ورك على الزر و سمع</p><audio id="myAudio" preload="none"><source src="audio.mp3" type="audio/mpeg"></audio></div>
+
 <section class="image-panel"><img src="faq.jpg.png" alt="FAQ" loading="lazy" decoding="async" width="560" height="700"></section>
 <footer class="site-footer"><a href="privacy.html">الخصوصية</a><a href="terms.html">شروط الخدمة</a><a href="returns.html">الاسترجاع</a><a href="shipping.html">التوصيل</a><p>© 2026 Calmida - جميع الحقوق محفوظة</p></footer>
 </main></div>
@@ -172,7 +192,9 @@ document.getElementById("acceptUpsell1").addEventListener("click",function(){if(
 document.getElementById("skipUpsell1").addEventListener("click",function(){showFlow("upsell2Page")});
 document.getElementById("acceptUpsell2").addEventListener("click",function(){if(orderData)orderData.upsell2=true;submitOrder()});
 document.getElementById("skipUpsell2").addEventListener("click",submitOrder);
-let audioIsPlaying=false; function playAudio(){ const audio=document.getElementById("myAudio"); const btn=document.getElementById("audioBtn"); if(!audio) return; if(audioIsPlaying){ audio.pause(); btn.innerHTML="سمع آراء الزبناء <span class=\"waveform\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>"; audioIsPlaying=false; } else { audio.play(); btn.innerHTML="⏸️ وقف الصوت"; audioIsPlaying=true; audio.onended=function(){ btn.innerHTML="سمع آراء الزبناء <span class=\"waveform\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>"; audioIsPlaying=false; }; } }
+let audioIsPlaying=false;
+function getWaveHTML(){ return '<span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>'; }
+function playAudio(){ const audio=document.getElementById("myAudio"); const btn=document.getElementById("audioBtn"); const box=document.getElementById("audioBox"); if(!audio) return; if(audioIsPlaying){ audio.pause(); btn.innerHTML="سمع آراء الزبناء " + getWaveHTML(); box.classList.remove("playing"); audioIsPlaying=false; } else { audio.play(); btn.innerHTML="⏸️ وقف الصوت " + getWaveHTML(); box.classList.add("playing"); audioIsPlaying=true; audio.onended=function(){ btn.innerHTML="سمع آراء الزبناء " + getWaveHTML(); box.classList.remove("playing"); audioIsPlaying=false; }; } }
 </script>
 </body>
 </html>
