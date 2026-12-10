@@ -28,13 +28,14 @@ fbq('track', 'PageView');
 <style>
 *{box-sizing:border-box}
 html,body{overflow-x:hidden;max-width:100%}
-body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
+body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}
 img{max-width:100%}
-.calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;direction:rtl;font-family:"Cairo",sans-serif;font-weight:800;font-size:13px;border-bottom:1px solid #0C3B2E}
-.calmida-marquee-track{display:inline-flex;gap:90px;animation:calmida-scroll 30s linear infinite;white-space:nowrap}
-.calmida-marquee-track .marquee-part{display:inline-flex;gap:90px;white-space:nowrap;color:#fff}
-.marquee-item{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-weight:800;color:#fff}
-.marquee-ic{width:22px;height:22px;min-width:22px;display:inline-grid;place-items:center;color:#fff}
+/* السنتا الفوق - الكتبة فالوسط */
+.calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;white-space:nowrap;height:38px;min-height:38px;display:flex;align-items:center;direction:rtl;font-family:"Cairo",sans-serif;font-weight:700;font-size:13.5px;line-height:1;border-bottom:1px solid #0C3B2E}
+.calmida-marquee-track{display:inline-flex;align-items:center;gap:90px;animation:calmida-scroll 30s linear infinite;white-space:nowrap;height:38px}
+.calmida-marquee-track .marquee-part{display:inline-flex;align-items:center;gap:90px;white-space:nowrap;color:#fff;height:38px}
+.marquee-item{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-weight:700;color:#fff;line-height:1;height:38px}
+.marquee-ic{width:22px;height:22px;min-width:22px;display:inline-flex;align-items:center;justify-content:center;color:#fff;line-height:1}
 .marquee-ic svg{width:22px;height:22px;display:block;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @keyframes calmida-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .image-panel{display:block;width:min(100%,560px);margin:0 auto;padding:0;background:#f4efdf;line-height:0}
@@ -114,7 +115,7 @@ body.flow-active .calmida-marquee{display:none!important}
 </style>
 </head>
 <body>
-<!-- السنتا الفوق - بلا دوائر -->
+<!-- السنتا الفوق - الكتبة فالوسط -->
 <div class="calmida-marquee"><div class="calmida-marquee-track">
 <span class="marquee-part">
 <span class="marquee-item"><span class="marquee-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span> ضمان 30 يوم</span>
