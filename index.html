@@ -67,6 +67,13 @@ button{transition:filter .15s}button:active{transform:scale(.97)}button.btn-clic
 #survey-msg{width:100%;padding:13px;border:1.5px solid #e4dac3;font-size:16px;border-radius:14px;font-family:"Cairo",sans-serif;text-align:right;margin-top:10px}
 .win-card{background:#fff;border-radius:26px;padding:16px;margin-top:14px}#winGift{width:100%;max-width:240px;margin:0 auto}#winGift img{width:100%;max-height:36dvh;object-fit:contain;display:block;border-radius:18px}#winGift video{width:100%;max-height:36dvh;object-fit:contain;display:none;border-radius:18px;pointer-events:none}#winHint{display:none}.win-timer-pill{display:inline-block;background:#FFF3E8;color:#D32F2F;font-weight:800;padding:5px 16px;border-radius:999px;margin-top:10px}
 #winBtn{display:none;width:100%;padding:15px;margin-top:16px;background:linear-gradient(135deg,#e8c9a0,#d9a86c);color:#0C3B2E;font-size:20px;font-weight:900;border:0;border-radius:14px;font-family:"Cairo",sans-serif;cursor:pointer}.win-perks{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;font-weight:800;color:#174b37}
+.reveal{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.reveal.from-right{transform:translateX(55px)}
+.reveal.from-left{transform:translateX(-55px)}
+.reveal.from-bottom{transform:translateY(45px)}
+.reveal.zoom{transform:scale(.88)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <div id="preloader"><div class="preloader-box"><div class="preloader-logo">CALMIDA</div><div class="preloader-sub">راحة أكثر لمفاصلك</div><div class="preloader-bar"><span></span></div><div class="preloader-text">كنوجدو ليك الصفحة...</div></div></div>
 <script>(function(){function h(){var p=document.getElementById('preloader');if(p)p.classList.add('hide');setTimeout(function(){if(p)p.remove();},600);}window.addEventListener('load',function(){setTimeout(h,500);});setTimeout(h,2800);})();</script>
@@ -111,8 +118,8 @@ button{transition:filter .15s}button:active{transform:scale(.97)}button.btn-clic
 <section class="image-panel clickable" data-track="المشكل"><img src="problem.jpg.webp" alt="" loading="lazy" width="560" height="700"></section>
 <section class="image-panel clickable" data-track="الهوك"><img src="hook.jpg.webp" alt="" loading="lazy" width="560" height="700"></section>
 <section class="trust-big" data-track="الشهادات"><h2>شهادات وضمانات الجودة</h2><p>منتج موثوق ومرخص</p><div class="trust-big-track">
-<div class="trust-big-card"><img src="onssa.webp?v=135" alt="ONSSA"></div><div class="trust-big-card"><img src="gmp.webp?v=135" alt="GMP"></div><div class="trust-big-card"><img src="iso.webp?v=135" alt="ISO"></div><div class="trust-big-card"><img src="halal.webp?v=135" alt="Halal"></div><div class="trust-big-card"><img src="natural.webp?v=135" alt="Naturel"></div>
-<div class="trust-big-card"><img src="onssa.webp?v=135" alt="ONSSA"></div><div class="trust-big-card"><img src="gmp.webp?v=135" alt="GMP"></div><div class="trust-big-card"><img src="iso.webp?v=135" alt="ISO"></div><div class="trust-big-card"><img src="halal.webp?v=135" alt="Halal"></div><div class="trust-big-card"><img src="natural.webp?v=135" alt="Naturel"></div>
+<div class="trust-big-card"><img src="onssa.webp?v=136" alt="ONSSA"></div><div class="trust-big-card"><img src="gmp.webp?v=136" alt="GMP"></div><div class="trust-big-card"><img src="iso.webp?v=136" alt="ISO"></div><div class="trust-big-card"><img src="halal.webp?v=136" alt="Halal"></div><div class="trust-big-card"><img src="natural.webp?v=136" alt="Naturel"></div>
+<div class="trust-big-card"><img src="onssa.webp?v=136" alt="ONSSA"></div><div class="trust-big-card"><img src="gmp.webp?v=136" alt="GMP"></div><div class="trust-big-card"><img src="iso.webp?v=136" alt="ISO"></div><div class="trust-big-card"><img src="halal.webp?v=136" alt="Halal"></div><div class="trust-big-card"><img src="natural.webp?v=136" alt="Naturel"></div>
 </div></section>
 <section class="image-panel clickable" data-track="الفوائد"><img src="benefit1.webp" alt="" loading="lazy" width="560" height="700"></section>
 <section class="image-panel clickable" data-track="المكونات"><img src="ingredients.jpg.webp" alt="" loading="lazy" width="560" height="700"></section>
@@ -187,4 +194,23 @@ document.addEventListener('click',function(e){var b=e.target.closest('button'),l
 [['full_name','الاسم'],['phone','التيليفون']].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('focus',function(){TRK.formStarted=true;TRK.formField=pair[1];});});
 function trkSend(){if(TRK.sent)return;var s=Math.round((Date.now()-TRK.start)/1000);if(s<4&&TRK.maxScroll<10&&!TRK.clicks.length)return;TRK.sent=true;var payload={full_name:'زائر بلا اسم',phone:'',sku:'site-tracker',qte:'0',price:0,tracker:{scroll:TRK.maxScroll,last_section:TRK.lastSection,sections:TRK.sections,seconds:s,form_started:TRK.formStarted,form_field:TRK.formField,ordered:orderStarted,screen:innerWidth+'x'+innerHeight,clicks:TRK.clicks,url:location.href,ref:document.referrer||''}};try{var blob=new Blob([JSON.stringify(payload)],{type:'text/plain;charset=UTF-8'});if(navigator.sendBeacon&&navigator.sendBeacon(ORDER_ENDPOINT,blob))return;}catch(e){}fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)}).catch(function(){});}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')trkSend();});window.addEventListener('pagehide',trkSend);
-</script></body></html>
+</script>
+<script>
+(function(){
+  var items=document.querySelectorAll('.image-panel,.offer-title,.offer-choice-new,.offer-sep,.trust-bar,#selectedOfferText,#orderFormInfo label,#orderFormInfo input,#orderFormInfo select,#orderFormInfo button,.q-box,.a-box,.trust-big h2,.trust-big>p,.audio-box,.final-cta h2,.final-cta p,.final-cta button');
+  var dirs=['from-right','from-left','from-bottom','zoom'];
+  items.forEach(function(el,i){
+    el.classList.add('reveal');
+    if(el.tagName==='BUTTON'||el.classList.contains('offer-choice-new')) el.classList.add('zoom');
+    else el.classList.add(dirs[i%dirs.length]);
+    el.style.transitionDelay=((i%3)*90)+'ms';
+  });
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
+    });
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  items.forEach(function(el){obs.observe(el);});
+})();
+</script>
+</body></html>
