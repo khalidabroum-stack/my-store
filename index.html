@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar-MA" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4efdf"><meta name="description" content="Calmida - راحة أكثر لمفاصلك. التوصيل فابور والدفع عند الاستلام.">
+<meta name="theme-color" content="#0C3B2E"><meta name="description" content="Calmida - راحة أكثر لمفاصلك. التوصيل فابور والدفع عند الاستلام.">
 <link rel="icon" type="image/png" href="Untitled-1.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero.png" fetchpriority="high">
@@ -11,6 +11,15 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2144265349814751&ev=PageView&noscript=1" /></noscript>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:clip;max-width:100vw}body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}img,video{max-width:100%}
+#preloader{position:fixed;inset:0;z-index:99999;background:#0C3B2E;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-box{text-align:center;padding:24px}
+.preloader-logo{color:#fff;font-family:"Cairo",sans-serif;font-size:42px;font-weight:900;letter-spacing:6px;line-height:1}
+.preloader-sub{color:#e8c9a0;font-family:"Cairo",sans-serif;font-size:16px;font-weight:800;margin-top:10px}
+.preloader-bar{width:180px;height:6px;background:rgba(255,255,255,.22);border-radius:999px;margin:26px auto 12px;overflow:hidden}
+.preloader-bar span{display:block;height:100%;width:45%;background:#e8c9a0;border-radius:999px;animation:calmidaLoading 1s ease-in-out infinite alternate}
+.preloader-text{color:#fff;font-family:"Cairo",sans-serif;font-size:14px;font-weight:700;opacity:.9}
+@keyframes calmidaLoading{from{transform:translateX(120px)}to{transform:translateX(-120px)}}
 .calmida-marquee{position:sticky;top:0;z-index:50;background:#0C3B2E;color:#fff;overflow:hidden;max-width:100vw;white-space:nowrap;height:38px;display:flex;align-items:center;font-weight:700;font-size:13.5px;line-height:1}
 .calmida-marquee-track{display:inline-flex;align-items:center;gap:90px;animation:calmida-scroll 30s linear infinite;white-space:nowrap;height:38px}.marquee-part{display:inline-flex;align-items:center;gap:90px;height:38px}.marquee-item{display:inline-flex;align-items:center;gap:9px;height:38px}
 @keyframes calmida-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
@@ -57,6 +66,8 @@ button{transition:filter .15s,background .15s,color .15s}button:active{transform
 .win-card{background:#fff;border-radius:26px;padding:18px 16px 20px;margin-top:16px}#winGift{width:100%;max-width:330px;margin:0 auto;cursor:pointer;animation:giftBounce 1.4s ease-in-out infinite}#winGift video{width:100%;display:block;border-radius:18px;pointer-events:none}#winHint{font-size:19px;font-weight:900;margin-top:10px;color:#174b37}.win-timer-pill{display:inline-block;background:#FFF3E8;color:#D32F2F;font-weight:800;padding:5px 16px;border-radius:999px;margin-top:10px}
 #winBtn{display:none;width:100%;padding:15px;margin-top:16px;background:linear-gradient(135deg,#e8c9a0,#d9a86c);color:#0C3B2E;font-size:20px;font-weight:900;border:0;border-radius:14px;font-family:"Cairo",sans-serif;cursor:pointer}.win-perks{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;font-weight:800;color:#174b37}
 </style></head><body>
+<div id="preloader"><div class="preloader-box"><div class="preloader-logo">CALMIDA</div><div class="preloader-sub">راحة أكثر لمفاصلك</div><div class="preloader-bar"><span></span></div><div class="preloader-text">كنوجدو ليك الصفحة...</div></div></div>
+<script>(function(){function hidePreloader(){var p=document.getElementById('preloader');if(p)p.classList.add('hide');setTimeout(function(){if(p)p.remove();},600);}window.addEventListener('load',function(){setTimeout(hidePreloader,500);});setTimeout(hidePreloader,2800);})();</script>
 <div class="calmida-marquee"><div class="calmida-marquee-track">
 <span class="marquee-part"><span class="marquee-item">🛡️ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي 100%</span></span>
 <span class="marquee-part"><span class="marquee-item">🛡️ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي 100%</span></span>
