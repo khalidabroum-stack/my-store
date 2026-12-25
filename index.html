@@ -10,7 +10,7 @@
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2144265349814751');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2144265349814751&ev=PageView&noscript=1" /></noscript>
 <style>
-*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100vw}body{margin:0;padding-bottom:84px;background:#f4efdf;color:#25392f;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}img,video{max-width:100%}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100vw}body{margin:0;padding-bottom:0;background:#f4efdf;color:#25392f;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}img,video{max-width:100%}
 #preloader{position:fixed;inset:0;z-index:99999;background:#0C3B2E;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s}
 #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .preloader-box{text-align:center;padding:24px}
@@ -47,7 +47,8 @@ body.flow-active .calmida-marquee{display:none!important}
 .sticky-inner{width:min(100%,560px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.sticky-title{margin:0;color:#1E3A2F;font-size:19px;font-weight:800}.sticky-sub{margin:0;color:#6B6B6B;font-size:14px}.sticky-btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;background:#0C3B2E;color:#fff;font-size:18px;font-weight:800;text-decoration:none;white-space:nowrap}
 .audio-box{width:100%;max-width:560px;margin:0 auto;padding:22px 16px 26px;background:#fff;border-top:1px solid #e4dac3;text-align:center}.audio-btn{background:#1a3c34;color:#fff;border:none;padding:15px 22px;border-radius:50px;font-size:17px;cursor:pointer;font-weight:800;font-family:"Cairo",sans-serif;display:inline-flex;align-items:center;gap:12px}.waveform{display:inline-flex;align-items:center;gap:2px;height:36px;direction:ltr}.waveform span{display:block;width:3px;background:#fff;border-radius:3px;height:24px;animation:voiceWave 1s ease-in-out infinite}
 @keyframes voiceWave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}.audio-note{margin:10px 0 0;color:#756d5d;font-size:12px}
-.trust-big{width:100%;max-width:560px;margin:0 auto;padding:28px 0 22px;background:#f4efdf;text-align:center;overflow:hidden}
+.trust-big{width:100%;max-width:560px;margin:0 auto;padding:28px 0 22px;background:#f4efdf;text-align:center;overflow:hidden;direction:ltr}
+.trust-big h2,.trust-big>p{direction:rtl}
 .trust-big h2{margin:0;color:#0C3B2E;font-size:30px;font-weight:900;line-height:1.4}
 .trust-big>p{margin:6px 0 20px;color:#756d5d;font-size:16px}
 .trust-big-track{display:flex;gap:14px;width:max-content;direction:ltr;padding:4px 0 10px;animation:trustMove 24s linear infinite;will-change:transform}
@@ -56,10 +57,10 @@ body.flow-active .calmida-marquee{display:none!important}
 .trust-big-card img{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto 12px}
 .trust-big-card h3{margin:0 0 6px;color:#174b37;font-size:19px;font-weight:900}
 .trust-big-card span{color:#666;font-size:13.5px;line-height:1.6}
-.trust-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.trust-dots{display:flex;justify-content:center;gap:6px;margin-top:8px;direction:ltr}
 .trust-dots span{width:22px;height:4px;border-radius:999px;background:#ddd2b8}
 .trust-dots span:first-child{background:#0C3B2E}
-.final-cta{width:100%;max-width:560px;margin:0 auto;background:#0C3B2E;color:#fff;text-align:center;padding:0 18px 34px;overflow:hidden}
+.final-cta{width:100%;max-width:560px;margin:0 auto;background:#0C3B2E;color:#fff;text-align:center;padding:0 18px 110px;overflow:hidden}
 .final-wave{display:block;width:calc(100% + 36px);height:62px;margin:0 -18px 8px}
 .final-brand{color:#e8c9a0;letter-spacing:5px;font-weight:900;font-size:15px}
 .final-cta h2{margin:10px 0 4px;font-size:42px;font-weight:900;line-height:1.35;color:#fff}
@@ -116,16 +117,16 @@ button{transition:filter .15s,background .15s,color .15s}button:active{transform
   <h2>شهادات وضمانات الجودة</h2>
   <p>منتج موثوق ومرخص</p>
   <div class="trust-big-track">
-    <div class="trust-big-card"><img src="onssa.webp?v=119" alt=""><h3>مرخص من ONSSA</h3><span>منتج مرخص ومراقب<br>في المغرب</span></div>
-    <div class="trust-big-card"><img src="gmp.webp?v=119" alt=""><h3>Certificat GMP</h3><span>Bonnes Pratiques de Fabrication<br>(Good Manufacturing Practices)</span></div>
-    <div class="trust-big-card"><img src="iso.webp?v=119" alt=""><h3>Certificat ISO</h3><span>Qualité certifiée<br>Normes internationales</span></div>
-    <div class="trust-big-card"><img src="halal.webp?v=119" alt=""><h3>حلال <bdi>100%</bdi></h3><span>Produit 100% Halal<br>مكونات حلال</span></div>
-    <div class="trust-big-card"><img src="natural.webp?v=119" alt=""><h3><bdi>100%</bdi> Naturel</h3><span>Produit 100% Naturel<br>مكونات طبيعية</span></div>
-    <div class="trust-big-card"><img src="onssa.webp?v=119" alt=""><h3>مرخص من ONSSA</h3><span>منتج مرخص ومراقب<br>في المغرب</span></div>
-    <div class="trust-big-card"><img src="gmp.webp?v=119" alt=""><h3>Certificat GMP</h3><span>Bonnes Pratiques de Fabrication<br>(Good Manufacturing Practices)</span></div>
-    <div class="trust-big-card"><img src="iso.webp?v=119" alt=""><h3>Certificat ISO</h3><span>Qualité certifiée<br>Normes internationales</span></div>
-    <div class="trust-big-card"><img src="halal.webp?v=119" alt=""><h3>حلال <bdi>100%</bdi></h3><span>Produit 100% Halal<br>مكونات حلال</span></div>
-    <div class="trust-big-card"><img src="natural.webp?v=119" alt=""><h3><bdi>100%</bdi> Naturel</h3><span>Produit 100% Naturel<br>مكونات طبيعية</span></div>
+    <div class="trust-big-card"><img src="onssa.webp?v=120" alt=""><h3>مرخص من ONSSA</h3><span>منتج مرخص ومراقب<br>في المغرب</span></div>
+    <div class="trust-big-card"><img src="gmp.webp?v=120" alt=""><h3>Certificat GMP</h3><span>Bonnes Pratiques de Fabrication<br>(Good Manufacturing Practices)</span></div>
+    <div class="trust-big-card"><img src="iso.webp?v=120" alt=""><h3>Certificat ISO</h3><span>Qualité certifiée<br>Normes internationales</span></div>
+    <div class="trust-big-card"><img src="halal.webp?v=120" alt=""><h3>حلال <bdi>100%</bdi></h3><span>Produit 100% Halal<br>مكونات حلال</span></div>
+    <div class="trust-big-card"><img src="natural.webp?v=120" alt=""><h3><bdi>100%</bdi> Naturel</h3><span>Produit 100% Naturel<br>مكونات طبيعية</span></div>
+    <div class="trust-big-card"><img src="onssa.webp?v=120" alt=""><h3>مرخص من ONSSA</h3><span>منتج مرخص ومراقب<br>في المغرب</span></div>
+    <div class="trust-big-card"><img src="gmp.webp?v=120" alt=""><h3>Certificat GMP</h3><span>Bonnes Pratiques de Fabrication<br>(Good Manufacturing Practices)</span></div>
+    <div class="trust-big-card"><img src="iso.webp?v=120" alt=""><h3>Certificat ISO</h3><span>Qualité certifiée<br>Normes internationales</span></div>
+    <div class="trust-big-card"><img src="halal.webp?v=120" alt=""><h3>حلال <bdi>100%</bdi></h3><span>Produit 100% Halal<br>مكونات حلال</span></div>
+    <div class="trust-big-card"><img src="natural.webp?v=120" alt=""><h3><bdi>100%</bdi> Naturel</h3><span>Produit 100% Naturel<br>مكونات طبيعية</span></div>
   </div>
   <div class="trust-dots"><span></span><span></span><span></span><span></span><span></span></div>
 </section>
