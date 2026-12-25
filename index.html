@@ -45,15 +45,25 @@ body.flow-active .calmida-marquee{display:none!important}
 .sticky-inner{width:min(100%,560px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.sticky-title{margin:0;color:#1E3A2F;font-size:19px;font-weight:800}.sticky-sub{margin:0;color:#6B6B6B;font-size:14px}.sticky-btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;background:#0C3B2E;color:#fff;font-size:18px;font-weight:800;text-decoration:none;white-space:nowrap}
 .audio-box{width:100%;max-width:560px;margin:0 auto;padding:22px 16px 26px;background:#fff;border-top:1px solid #e4dac3;text-align:center}.audio-btn{background:#1a3c34;color:#fff;border:none;padding:15px 22px;border-radius:50px;font-size:17px;cursor:pointer;font-weight:800;font-family:"Cairo",sans-serif;display:inline-flex;align-items:center;gap:12px}.waveform{display:inline-flex;align-items:center;gap:2px;height:36px;direction:ltr}.waveform span{display:block;width:3px;background:#fff;border-radius:3px;height:24px;animation:voiceWave 1s ease-in-out infinite}
 @keyframes voiceWave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}.audio-note{margin:10px 0 0;color:#756d5d;font-size:12px}
-.trust-strip{width:100%;max-width:560px;margin:0 auto;padding:16px 0;background:#f4efdf;overflow:hidden;text-align:center}.trust-title{margin:0 0 10px;color:#9a958a;font-size:11px;letter-spacing:3px;font-weight:700}.trust-viewport{overflow:hidden;direction:ltr}.trust-track{display:flex;gap:10px;width:max-content;animation:trustScroll 18s linear infinite}
-@keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.trust-card{flex:0 0 130px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;border:1px solid #eee6d3;border-radius:14px}.trust-card img{width:52px;height:52px;object-fit:contain}.trust-card span{font-size:11px;font-weight:800}
+.trust-big{width:100%;max-width:560px;margin:0 auto;padding:28px 0 22px;background:#eef6f4;text-align:center;overflow:hidden}
+.trust-big h2{margin:0;color:#14707a;font-size:30px;font-weight:900;line-height:1.4}
+.trust-big>p{margin:6px 0 20px;color:#777;font-size:16px}
+.trust-big-track{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trust-big-track::-webkit-scrollbar{display:none}
+.trust-big-card{flex:0 0 72%;max-width:300px;scroll-snap-align:center;background:#fff;border-radius:22px;padding:26px 16px 22px;box-shadow:0 8px 24px rgba(20,112,122,.08)}
+.trust-big-card img{width:118px;height:118px;object-fit:contain;display:block;margin:0 auto 14px}
+.trust-big-card h3{margin:0 0 6px;color:#14707a;font-size:19px;font-weight:900}
+.trust-big-card span{color:#666;font-size:13.5px;line-height:1.6}
+.trust-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.trust-dots span{width:22px;height:4px;border-radius:999px;background:#c9d9d6}
+.trust-dots span:first-child{background:#14707a}
 .site-footer{width:100%;max-width:560px;margin:0 auto;padding:22px 16px 30px;background:#f4efdf;text-align:center}.site-footer a{color:#25392f;text-decoration:none;font-size:14px;font-weight:700;margin:0 10px}.site-footer p{margin:8px 0 0;color:#756d5d;font-size:12px}
 .img-cta{width:100%;max-width:560px;margin:0 auto;padding:0 12px 16px;background:#f4efdf;text-align:center}.img-cta button{width:100%;min-height:54px;border:0;border-radius:999px;background:#0C3B2E;color:#fff;font-size:18px;font-weight:900;font-family:"Cairo",sans-serif;cursor:pointer}
 .q-box{width:100%;max-width:560px;margin:18px auto 0;background:#fff;border:1px solid #e4dac3;border-radius:24px;padding:20px;text-align:center}.q-box h2{margin:0;color:#174b37;font-size:22px;font-weight:800}.a-box{width:100%;max-width:560px;margin:0 auto;background:#fff;border:1px solid #e4dac3;border-radius:24px;padding:20px;text-align:center}.a-box p{margin:0;line-height:1.8}
-@media(min-width:768px){.image-panel,.order-section,.q-box,.a-box,.audio-box,.trust-strip,.flow-card{max-width:780px}.sticky-inner{width:min(100%,780px)}}
+@media(min-width:768px){.image-panel,.order-section,.q-box,.a-box,.audio-box,.trust-big,.flow-card{max-width:780px}.sticky-inner{width:min(100%,780px)}.trust-big-card{flex-basis:42%}}
 @keyframes winPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}@keyframes giftBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes btnShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
 button{transition:filter .15s,background .15s,color .15s}button:active{transform:scale(.97)}button.btn-clicked{animation:btnShake .35s ease;filter:brightness(1.25)}button.decline-red{background:#D32F2F!important;color:#fff!important;border-color:#D32F2F!important}
-#helpBtn{position:fixed;bottom:92px;left:12px;z-index:61;max-width:calc(100vw - 24px);background:#fff;color:#174b37;border:2px solid #0C3B2E;padding:9px 14px;border-radius:999px;font-family:"Cairo",sans-serif;font-size:13px;font-weight:800;cursor:pointer}
+#helpBtn{position:fixed;bottom:88px;left:10px;z-index:61;max-width:calc(100vw - 20px);background:#fff;color:#174b37;border:2px solid #0C3B2E;padding:7px 11px;border-radius:999px;font-family:"Cairo",sans-serif;font-size:12px;font-weight:800;cursor:pointer}
 .popup-overlay{display:none;position:fixed;inset:0;background:rgba(12,59,46,.72);z-index:10001;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
 .lead-box{background:#fff;width:100%;max-width:400px;border-radius:28px;text-align:center;position:relative;animation:winPop .45s ease both;max-height:96dvh;overflow-y:auto}
 .lead-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#D32F2F;color:#fff;font-size:26px;font-weight:800;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;padding:0}
@@ -71,8 +81,8 @@ button{transition:filter .15s,background .15s,color .15s}button:active{transform
 <div id="preloader"><div class="preloader-box"><div class="preloader-logo">CALMIDA</div><div class="preloader-sub">راحة أكثر لمفاصلك</div><div class="preloader-bar"><span></span></div><div class="preloader-text">كنوجدو ليك الصفحة...</div></div></div>
 <script>(function(){function hidePreloader(){var p=document.getElementById('preloader');if(p)p.classList.add('hide');setTimeout(function(){if(p)p.remove();},600);}window.addEventListener('load',function(){setTimeout(hidePreloader,500);});setTimeout(hidePreloader,2800);})();</script>
 <div class="calmida-marquee"><div class="calmida-marquee-track">
-<span class="marquee-part"><span class="marquee-item">🛡️ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي 100%</span></span>
-<span class="marquee-part"><span class="marquee-item">🛡️ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي 100%</span></span>
+<span class="marquee-part"><span class="marquee-item">🛡️ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي <bdi>100%</bdi></span></span>
+<span class="marquee-part"><span class="marquee-item">🛡️ ضمان 30 يوم</span><span class="marquee-item">💵 الخلاص حتى توصلك السلعة</span><span class="marquee-item">🚚 توصيل بالمجان</span><span class="marquee-item">🌿 طبيعي <bdi>100%</bdi></span></span>
 </div></div>
 <div id="storefront"><main>
 <section class="image-panel" data-track="البداية"><img src="hero.png" alt="Calmida Hero" fetchpriority="high" width="560" height="800"></section>
@@ -89,10 +99,18 @@ button{transition:filter .15s,background .15s,color .15s}button:active{transform
 <section style="padding:8px 12px 14px;background:#f4efdf;"><div class="a-box"><p>ملي كينقص السائل اللي بين المفاصل، العظم كيحك في العظم و كيجي الألم.<br><b>Calmida</b> كيعاون يرجع داك السائل و يخفف عليك.</p></div></section>
 <section class="image-panel clickable" data-track="المشكل"><img src="problem.jpg.png" alt="" loading="lazy" width="560" height="700"></section>
 <section class="image-panel clickable" data-track="الهوك"><img src="hook.jpg.png" alt="" loading="lazy" width="560" height="700"></section>
-<section class="trust-strip" data-track="الشهادات"><p class="trust-title">موثوق و مرخص</p><div class="trust-viewport"><div class="trust-track">
-<div class="trust-card"><img src="onssa.webp" alt=""><span>مرخص من ONSSA</span></div><div class="trust-card"><img src="halal.webp" alt=""><span>حلال 100%</span></div><div class="trust-card"><img src="natural.webp" alt=""><span>طبيعي 100%</span></div>
-<div class="trust-card"><img src="onssa.webp" alt=""><span>مرخص من ONSSA</span></div><div class="trust-card"><img src="halal.webp" alt=""><span>حلال 100%</span></div><div class="trust-card"><img src="natural.webp" alt=""><span>طبيعي 100%</span></div>
-</div></div></section>
+<section class="trust-big" data-track="الشهادات">
+  <h2>شهادات وضمانات الجودة</h2>
+  <p>منتج موثوق ومرخص</p>
+  <div class="trust-big-track">
+    <div class="trust-big-card"><img src="onssa.webp?v=115" alt=""><h3>مرخص من ONSSA</h3><span>منتج مرخص ومراقب<br>في المغرب</span></div>
+    <div class="trust-big-card"><img src="gmp.webp?v=115" alt=""><h3>Certificat GMP</h3><span>Bonnes Pratiques de Fabrication<br>(Good Manufacturing Practices)</span></div>
+    <div class="trust-big-card"><img src="iso.webp?v=115" alt=""><h3>Certificat ISO</h3><span>Qualité certifiée<br>Normes internationales</span></div>
+    <div class="trust-big-card"><img src="halal.webp?v=115" alt=""><h3>حلال <bdi>100%</bdi></h3><span>Produit 100% Halal<br>مكونات حلال</span></div>
+    <div class="trust-big-card"><img src="natural.webp?v=115" alt=""><h3><bdi>100%</bdi> Naturel</h3><span>Produit 100% Naturel<br>مكونات طبيعية</span></div>
+  </div>
+  <div class="trust-dots"><span></span><span></span><span></span><span></span><span></span></div>
+</section>
 <section class="image-panel clickable" data-track="الفوائد"><img src="benefit1.png" alt="" loading="lazy" width="560" height="700"></section>
 <section class="image-panel clickable" data-track="المكونات"><img src="ingredients.jpg.png" alt="" loading="lazy" width="560" height="700"></section>
 <section class="image-panel clickable" data-track="الضمان"><img src="guarantee.jpg.png" alt="" loading="lazy" width="560" height="700"></section>
