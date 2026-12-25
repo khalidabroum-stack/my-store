@@ -23,12 +23,12 @@
 .flow-page.active{display:flex!important;flex-direction:column;position:fixed!important;inset:0!important;z-index:200!important;height:100dvh!important;min-height:100dvh!important;overflow-y:auto!important;padding:0!important;background:#fff!important}
 .flow-card{flex:1!important;width:100%!important;max-width:560px!important;min-height:100dvh!important;margin:0 auto!important;padding:20px 18px!important;background:#fff!important;text-align:center;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
 .flow-card h1{margin:9px 0;font-size:24px;font-weight:800}.flow-card p{color:#756d5d}
-.upsell-image{width:100%!important;max-width:420px!important;height:42dvh!important;margin:14px auto!important;overflow:hidden;border-radius:19px;background:#f3eddd}
-.upsell-image img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+.upsell-image{width:100%!important;max-width:420px!important;height:auto!important;max-height:52dvh!important;margin:14px auto!important;overflow:visible!important;border-radius:19px;background:transparent!important;display:flex;justify-content:center}
+.upsell-image img{width:auto!important;max-width:100%!important;height:auto!important;max-height:52dvh!important;object-fit:contain!important;display:block;border-radius:19px}
 .upsell-price{margin:0 0 18px;color:#174b37;font-size:22px;font-weight:800}.upsell-actions{display:grid;gap:12px;width:100%;max-width:520px;margin:0 auto}.upsell-actions .cta{min-height:56px;font-size:18px}.secondary-button{min-height:56px;padding:12px 18px;border:1px solid #e2dac7;border-radius:13px;background:#fff;color:#53616a;font-weight:800;cursor:pointer;font-family:"Cairo",sans-serif}
-#thanksPage.active{background:#fff!important;justify-content:flex-start!important}
-.thanks-image{width:100%!important;max-width:560px!important;height:82dvh!important;object-fit:cover!important;margin:0 auto!important;display:block}
-.thanks-flow-message{width:100%!important;max-width:560px!important;margin:0 auto!important;padding:18px 16px!important;background:#fff!important;font-weight:800;color:#174b37!important;font-size:18px;text-align:center}
+#thanksPage.active{background:#eef5e9!important;justify-content:flex-start!important}
+.thanks-image{width:100%!important;max-width:560px!important;height:78dvh!important;object-fit:contain!important;margin:0 auto!important;display:block;background:#eef5e9}
+.thanks-flow-message{width:100%!important;max-width:560px!important;margin:0 auto!important;padding:18px 16px!important;background:#eef5e9!important;font-weight:800;color:#174b37!important;font-size:18px;text-align:center}
 body.flow-active{background:#fff;padding-bottom:0}
 .sticky-cta{position:fixed;z-index:10;right:0;bottom:0;left:0;max-width:100vw;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#FDF8EE;border-top:1px solid #EDE6D3}.sticky-cta.is-hidden,.sticky-cta[hidden],body.flow-active .sticky-cta{display:none}body.flow-active .calmida-marquee{display:none!important}
 .sticky-inner{width:min(100%,560px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.sticky-title{margin:0;color:#1E3A2F;font-size:19px;font-weight:800}.sticky-sub{margin:0;color:#6B6B6B;font-size:14px}.sticky-btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;background:#0C3B2E;color:#fff;font-size:18px;font-weight:800;text-decoration:none;white-space:nowrap}
