@@ -59,7 +59,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div style="background:linear-gradient(135deg,#0f766e,#0C3B2E);color:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:16px"><div style="color:#e8c9a0;font-weight:800">الدفع عند الاستلام</div><div style="font-size:24px;font-weight:900">اطلب Joint Comfort</div></div>
 <label style="font-weight:800">الاسم الكامل *</label><input id="full_name" placeholder="مثال: محمد بنعلي" autocomplete="name" style="width:100%;height:52px;padding:0 14px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;font-family:Cairo,sans-serif;margin:6px 0 14px">
 <label style="font-weight:800">الهاتف *</label><input id="phone" type="tel" placeholder="06 XX XX XX XX" autocomplete="tel" inputmode="tel" style="width:100%;height:52px;padding:0 14px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;font-family:Cairo,sans-serif;margin:6px 0 14px">
-<label style="font-weight:800">اختر العرض</label><select id="offerSelect" style="width:100%;height:52px;padding:0 14px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;font-family:Cairo,sans-serif;background:#fff;margin:6px 0 14px"><option value="1">عبوة واحدة - 249 درهم</option><option value="2" selected>عبوتان - 319 درهم ⭐ الأكثر طلباً</option><option value="3">ثلاث عبوات - 399 درهم</option></select>
+<div id="offerSelectWrap"><label style="font-weight:800">اختر العرض</label><select id="offerSelect" style="width:100%;height:52px;padding:0 14px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;font-family:Cairo,sans-serif;background:#fff;margin:6px 0 14px"><option value="1">عبوة واحدة - 249 درهم</option><option value="2" selected>عبوتان - 319 درهم ⭐ الأكثر طلباً</option><option value="3">ثلاث عبوات - 399 درهم</option></select></div>
 <p id="formError" class="form-error"></p>
 <button type="submit" style="width:100%;min-height:56px;border:0;border-radius:14px;background:#0C3B2E;color:#fff;font-size:18px;font-weight:900;font-family:Cairo,sans-serif;cursor:pointer">اطلب الآن - الدفع عند الاستلام</button></form>
 </div><div class="q-box"><h2>علاش كتحس بالألم في الركبة؟</h2></div></section>
@@ -90,7 +90,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbz1gpxtDFdH9GNXtAvFyldhxrfHHDuxOe_UOM33M0sB5-2p8Tt0uErgN3NQxyW5jz9N/exec";
-let orderData=null,selectedQty=2,orderStarted=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,winOpened=false,winAutoTimer=null,winInterval=null;
+let orderData=null,selectedQty=2,offerPicked=false,orderStarted=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,winOpened=false,winAutoTimer=null,winInterval=null;
 const prices={1:249,2:319,3:399},selectedLabels={1:'العرض المختار: عبوة واحدة - 249 درهم',2:'العرض المختار: عبوتان - 319 درهم ⭐ الأكثر طلباً',3:'العرض المختار: ثلاث عبوات - 399 درهم'};
 try{sessionStorage.removeItem('leadShown')}catch(e){}
 function makeEventId(){return 'evt_'+Date.now()+'_'+Math.random().toString(36).slice(2,9)}
@@ -107,7 +107,7 @@ function validatePhone(raw){var p=(raw||"").replace(/[^0-9]/g,"");if(!p)return s
 function updateOfferUI(){document.querySelectorAll(".offer-choice-new").forEach(i=>i.classList.toggle("selected",+i.dataset.value===selectedQty));offerSelect.value=selectedQty;selectedOfferText.textContent=selectedLabels[selectedQty]}
 function openOrderForm(){updateOfferUI();if(window.fbq)fbq('track','InitiateCheckout',{value:prices[selectedQty],currency:'MAD'});orderFormInfo.scrollIntoView({behavior:"smooth"});setTimeout(()=>full_name.focus(),650)}
 function goToOffer(){document.getElementById("order-after-hero").scrollIntoView({behavior:"smooth"})}
-document.querySelectorAll(".offer-choice-new").forEach(c=>c.addEventListener('click',()=>{selectedQty=+c.dataset.value;openOrderForm()}));
+document.querySelectorAll(".offer-choice-new").forEach(c=>c.addEventListener('click',()=>{selectedQty=+c.dataset.value;offerPicked=true;offerSelectWrap.style.display='none';openOrderForm()}));
 offerSelect.onchange=function(){selectedQty=+this.value;updateOfferUI()};
 document.querySelectorAll(".image-panel.clickable").forEach(p=>p.addEventListener('click',goToOffer));
 stickyCta.querySelector("a").addEventListener('click',e=>{e.preventDefault();goToOffer()});
