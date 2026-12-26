@@ -115,11 +115,13 @@ setInterval(()=>{if(!document.body.classList.contains('flow-active'))stickyCta.s
 function showFlow(id){document.body.style.overflow="hidden";storefront.hidden=true;stickyCta.style.display='none';helpBtn.style.display="none";document.body.classList.add("flow-active");document.querySelectorAll(".flow-page").forEach(p=>p.classList.toggle("active",p.id===id));scrollTo(0,0)}
 function startLeadCountdown(){var s=600;clearInterval(leadCountdown);function tick(){leadTimer.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s--<=0)clearInterval(leadCountdown)}tick();leadCountdown=setInterval(tick,1000)}
 function showLead(){try{if(sessionStorage.getItem('leadShown'))return}catch(e){}if(orderStarted)return;leadPopup.style.display='flex';startLeadCountdown();try{sessionStorage.setItem('leadShown','1')}catch(e){}}
-function closeLead(){leadPopup.style.display='none';if(!orderStarted)surveyTimer=setTimeout(showSurvey,15000)}
+function closeLead(){leadPopup.style.display='none'}
 function leadToOffers(){if(leadBtn.disabled)return;leadBtn.disabled=true;leadBtn.textContent='✅ مبروك، خدتي الهدية -50%';fireConfetti();setTimeout(()=>{leadPopup.style.display='none';goToOffer()},1600)}
 setTimeout(showLead,45000);addEventListener('scroll',()=>{var m=document.documentElement.scrollHeight-innerHeight;if(m>0&&scrollY/m>.6)showLead()},{passive:true});
 function isInOffer(){var el=document.getElementById('order-after-hero');if(!el)return false;var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
 function showSurvey(){if(orderStarted||surveyShown)return;if(isInOffer()||document.activeElement===full_name||document.activeElement===phone){clearTimeout(surveyTimer);surveyTimer=setTimeout(showSurvey,15000);return}surveyShown=true;surveyPopup.style.display='flex'}
+var surveyBottomTimer=null;
+addEventListener('scroll',function(){if(orderStarted||surveyShown)return;var m=document.documentElement.scrollHeight-innerHeight;if(m<=0||scrollY/m<.88)return;if(leadPopup.style.display==='flex')return;if(document.activeElement===full_name||document.activeElement===phone)return;clearTimeout(surveyBottomTimer);surveyBottomTimer=setTimeout(showSurvey,1200)},{passive:true});
 function openSurveyManual(){if(orderStarted)return;leadPopup.style.display='none';surveyAskBox.style.display='block';surveyDoneBox.style.display='none';surveyPopup.style.display='flex'}
 function sendSurveyOnce(){if(!surveyReason||window._s)return;window._s=true;var msg=document.getElementById('survey-msg').value.trim();fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',sku:'lead-survey',qte:'0',price:0,reason:surveyReason,message:msg})}).catch(()=>{})}
 function closeSurvey(){sendSurveyOnce();surveyPopup.style.display='none'}
