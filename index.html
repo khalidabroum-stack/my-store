@@ -159,12 +159,36 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 (function(){var items=document.querySelectorAll('.image-panel,.offer-title,.offer-choice,.q-box,.a-box,.audio-box,.final-cta h2,.final-cta button');var dirs=['from-right','from-left','from-bottom','zoom'];items.forEach((el,i)=>{el.classList.add('reveal',el.tagName==='BUTTON'?'zoom':dirs[i%4]);el.style.transitionDelay=(i%3*90)+'ms'});var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.15});items.forEach(el=>obs.observe(el))})();
 </script><div id="mascot">
   <div id="bubble">مرحبا بيك! 👋</div>
-  <img src="mascot.webp" alt="الشخصية">
+  <img id="mimg" src="mascot.webp" alt="الشخصية">
 </div>
 
 <style>
-#mascot{position:fixed;right:10px;bottom:10px;z-index:9999;text-align:center;font-family:Arial;width:150px}
-#bubble{background:#fff;color:#111;padding:8px 10px;border-radius:15px;margin-bottom:5px;box-shadow:0 4px 15px rgba(0,0,0,.2);font-weight:bold;font-size:14px}
-#mascot img{width:150px;display:block}
+#mascot{position:fixed;right:5px;bottom:85px;z-index:9999;text-align:center;font-family:Arial;width:80px;pointer-events:none}
+#bubble{background:#fff;color:#111;padding:6px 8px;border-radius:12px;margin-bottom:2px;box-shadow:0 4px 15px rgba(0,0,0,.2);font-weight:bold;font-size:12px;white-space:nowrap}
+#mimg{width:80px;display:block;animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
 </style>
-</body></html>
+
+<script>
+const mascot=document.getElementById('mascot');
+const mimg=document.getElementById('mimg');
+const bubble=document.getElementById('bubble');
+const msgs=['مرحبا بيك! 👋','شوف العرض لتحت 👇','التوصيل مجاني 🚚','الدفع عند الاستلام ✅'];
+let i=0,x=0,dir=-1;
+setInterval(()=>{i=(i+1)%msgs.length;bubble.textContent=msgs[i]},3000);
+function walk(){
+  const max=window.innerWidth-110;
+  x+=dir*1.4;
+  if(x<=-max){x=-max;dir=1}
+  if(x>=0){x=0;dir=-1}
+  mascot.style.transform='translateX('+x+'px)';
+  mimg.style.scale=(dir===1?-1:1)+' 1';
+  requestAnimationFrame(walk);
+}
+walk();
+</script>
+<style>
+#mascot{width:55px!important;bottom:78px!important;right:8px!important}
+#mascot img,#mimg{width:55px!important}
+#bubble{font-size:10px!important;padding:4px 6px!important}
+</style>
