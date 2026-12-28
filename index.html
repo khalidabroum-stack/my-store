@@ -157,4 +157,14 @@ document.addEventListener('click',e=>{var t=e.target.closest('[data-track]'),b=e
 function trkSend(){if(TRK.sent)return;var s=Math.round((Date.now()-TRK.start)/1000);if(s<4&&TRK.maxScroll<10&&!TRK.clicks.length)return;TRK.sent=true;var payload={full_name:'زائر بلا اسم',phone:'',sku:'site-tracker',qte:'0',price:0,tracker:{scroll:TRK.maxScroll,last_section:TRK.lastSection,sections:TRK.sections,seconds:s,form_started:TRK.formStarted,form_field:TRK.formField,ordered:orderStarted,screen:innerWidth+'x'+innerHeight,clicks:TRK.clicks,url:location.href}};try{if(navigator.sendBeacon(ORDER_ENDPOINT,new Blob([JSON.stringify(payload)],{type:'text/plain'})))return}catch(e){}fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(payload)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')trkSend()});addEventListener('pagehide',trkSend);
 (function(){var items=document.querySelectorAll('.image-panel,.offer-title,.offer-choice,.q-box,.a-box,.audio-box,.final-cta h2,.final-cta button');var dirs=['from-right','from-left','from-bottom','zoom'];items.forEach((el,i)=>{el.classList.add('reveal',el.tagName==='BUTTON'?'zoom':dirs[i%4]);el.style.transitionDelay=(i%3*90)+'ms'});var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.15});items.forEach(el=>obs.observe(el))})();
-</script></body></html>
+</script><div id="mascot">
+  <div id="bubble">مرحبا بيك! 👋</div>
+  <img src="mascot.webp" alt="الشخصية">
+</div>
+
+<style>
+#mascot{position:fixed;right:10px;bottom:10px;z-index:9999;text-align:center;font-family:Arial;width:150px}
+#bubble{background:#fff;color:#111;padding:8px 10px;border-radius:15px;margin-bottom:5px;box-shadow:0 4px 15px rgba(0,0,0,.2);font-weight:bold;font-size:14px}
+#mascot img{width:150px;display:block}
+</style>
+</body></html>
