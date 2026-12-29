@@ -159,36 +159,77 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 (function(){var items=document.querySelectorAll('.image-panel,.offer-title,.offer-choice,.q-box,.a-box,.audio-box,.final-cta h2,.final-cta button');var dirs=['from-right','from-left','from-bottom','zoom'];items.forEach((el,i)=>{el.classList.add('reveal',el.tagName==='BUTTON'?'zoom':dirs[i%4]);el.style.transitionDelay=(i%3*90)+'ms'});var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.15});items.forEach(el=>obs.observe(el))})();
 </script><div id="mascot">
   <div id="bubble">مرحبا بيك! 👋</div>
-  <img id="mimg" src="mascot.webp" alt="الشخصية">
+  <div id="mimg"></div>
 </div>
 
 <style>
-#mascot{position:fixed;right:5px;bottom:85px;z-index:9999;text-align:center;font-family:Arial;width:80px;pointer-events:none}
-#bubble{background:#fff;color:#111;padding:6px 8px;border-radius:12px;margin-bottom:2px;box-shadow:0 4px 15px rgba(0,0,0,.2);font-weight:bold;font-size:12px;white-space:nowrap}
-#mimg{width:80px;display:block;animation:bob .45s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+#mascot{position:fixed;z-index:9999;width:100px;text-align:center;font-family:Arial;pointer-events:none;transition:left .7s ease,top .7s ease}
+#bubble{display:inline-block;background:#fff;color:#111;padding:5px 8px;border-radius:12px;margin-bottom:2px;box-shadow:0 4px 15px rgba(0,0,0,.2);font-weight:bold;font-size:11px;white-space:nowrap}
+#mimg{width:100px;height:140px;background-repeat:no-repeat;background-size:400% 100%}
 </style>
 
 <script>
 const mascot=document.getElementById('mascot');
 const mimg=document.getElementById('mimg');
 const bubble=document.getElementById('bubble');
-const msgs=['مرحبا بيك! 👋','شوف العرض لتحت 👇','التوصيل مجاني 🚚','الدفع عند الاستلام ✅'];
-let i=0,x=0,dir=-1;
-setInterval(()=>{i=(i+1)%msgs.length;bubble.textContent=msgs[i]},3000);
-function walk(){
-  const max=window.innerWidth-110;
-  x+=dir*1.4;
-  if(x<=-max){x=-max;dir=1}
-  if(x>=0){x=0;dir=-1}
-  mascot.style.transform='translateX('+x+'px)';
-  mimg.style.scale=(dir===1?-1:1)+' 1';
-  requestAnimationFrame(walk);
+const btn=[...document.querySelectorAll('button,a')].find(e=>e.textContent.includes('اطلب'));
+let x,y;
+if(btn){
+  const r=btn.getBoundingClientRect();
+  x=r.left+r.width/2-50;
+  y=r.top-150;
+}else{
+  x=innerWidth-120;
+  y=innerHeight-260;
 }
-walk();
+mascot.style.left=x+'px';
+mascot.style.top=y+'px';
+
+function frame(sheet,i){
+  mimg.style.backgroundImage=`url(mascot-${sheet}.png)`;
+  mimg.style.backgroundPosition=(i*33.333)+'% 0';
+}
+const wait=t=>new Promise(s=>setTimeout(s,t));
+
+async function story(){
+  bubble.textContent='مرحبا بيك! 👋';
+  frame('down',0); await wait(3000);
+
+  bubble.textContent='غادي نهود...';
+  frame('down',1); await wait(800);
+
+  frame('down',2);
+  y+=70; mascot.style.top=y+'px';
+  await wait(900);
+
+  frame('down',3);
+  y+=55; mascot.style.top=y+'px';
+  await wait(900);
+
+  bubble.textContent='علاش ما طلبتيش؟ 😤';
+  frame('up',0); await wait(2200);
+
+  frame('up',1); await wait(800);
+  frame('up',2); await wait(900);
+
+  bubble.textContent='صافي نضت! 😅';
+  frame('up',3); await wait(900);
+
+  bubble.textContent='شوف العرض لتحت 👇';
+  let i=0,dir=1;
+  const msgs=['شوف العرض لتحت 👇','التوصيل مجاني 🚚','الدفع عند الاستلام ✅'];
+  let mi=0;
+  setInterval(()=>{mi=(mi+1)%msgs.length;bubble.textContent=msgs[mi]},3000);
+
+  setInterval(()=>{
+    frame('walk',i++%4);
+    x+=dir*14;
+    if(x>innerWidth-110)dir=-1;
+    if(x<0)dir=1;
+    mascot.style.transition='left .18s linear';
+    mascot.style.left=x+'px';
+    mimg.style.transform=dir===1?'scaleX(1)':'scaleX(-1)';
+  },180);
+}
+story();
 </script>
-<style>
-#mascot{width:55px!important;bottom:78px!important;right:8px!important}
-#mascot img,#mimg{width:55px!important}
-#bubble{font-size:10px!important;padding:4px 6px!important}
-</style>
