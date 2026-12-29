@@ -163,21 +163,27 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 </div>
 
 <style>
-#mascot{position:fixed;z-index:9999;text-align:center;font-family:Arial;pointer-events:none;transition:left .7s ease,top .7s ease}
+#mascot{position:fixed;z-index:99999;text-align:center;font-family:Arial;pointer-events:none;transition:left .7s ease,top .7s ease}
 #bubble{display:inline-block;background:#fff;color:#111;padding:2px 5px;border-radius:8px;margin-bottom:1px;box-shadow:0 3px 10px rgba(0,0,0,.2);font-weight:bold;font-size:8px;white-space:nowrap}
 #mimg{background-repeat:no-repeat;background-size:400% 100%}
 </style>
 
 <script>
+window.addEventListener('load',()=>{
 const mascot=document.getElementById('mascot');
 const mimg=document.getElementById('mimg');
 const bubble=document.getElementById('bubble');
 
-const btns=[...document.querySelectorAll('button,a')].filter(e=>e.textContent.includes('اطلب'));
-const btn=btns.sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top)[0];
-const r=btn.getBoundingClientRect();
+/* كنقلبو على أي عنصر فيه اطلب، ماشي غير button */
+const els=[...document.querySelectorAll('button,a,div,span')].filter(e=>{
+  const r=e.getBoundingClientRect();
+  return e.textContent.trim().startsWith('اطلب') && r.width>60 && r.width<260 && r.height>25 && r.height<90 && r.bottom>innerHeight-140;
+});
+const btn=els.sort((a,b)=>a.getBoundingClientRect().width-b.getBoundingClientRect().width)[0];
 
-/* طول الشخصية = طول البوطون */
+/* إلا ما لقينا حتى بوطون، كنحطوها لتحت على اليسار */
+const r=btn?btn.getBoundingClientRect():{left:12,right:150,top:innerHeight-70,bottom:innerHeight-18,width:138,height:52};
+
 const H=r.height;
 const W=Math.round(H*0.72);
 mascot.style.width=W+'px';
@@ -189,7 +195,6 @@ let y=r.top-H-18;
 const groundY=r.bottom-H-18;
 const minX=r.right+3;
 const maxX=innerWidth*0.46;
-
 mascot.style.left=x+'px';
 mascot.style.top=y+'px';
 
@@ -202,35 +207,25 @@ const wait=t=>new Promise(s=>setTimeout(s,t));
 async function story(){
   bubble.textContent='مرحبا! 👋';
   frame('down',0);await wait(3000);
-
   bubble.textContent='غادي نهود...';
   frame('down',1);await wait(800);
-
   frame('down',2);
   x=minX;y=(y+groundY)/2;
-  mascot.style.left=x+'px';
-  mascot.style.top=y+'px';
+  mascot.style.left=x+'px';mascot.style.top=y+'px';
   await wait(900);
-
   frame('down',3);
-  y=groundY;
-  mascot.style.top=y+'px';
+  y=groundY;mascot.style.top=y+'px';
   await wait(900);
-
   bubble.textContent='علاش ما طلبتيش؟ 😤';
   frame('up',0);await wait(2200);
-
   frame('up',1);await wait(800);
   frame('up',2);await wait(900);
-
   bubble.textContent='صافي نضت! 😅';
   frame('up',3);await wait(900);
-
   bubble.textContent='اطلب دابا 👇';
   let i=0,dir=1,mi=0;
   const msgs=['اطلب دابا 👇','التوصيل مجاني 🚚','الدفع عند الاستلام ✅'];
   setInterval(()=>{mi=(mi+1)%msgs.length;bubble.textContent=msgs[mi]},3000);
-
   setInterval(()=>{
     frame('walk',i++%4);
     x+=dir*4;
@@ -242,4 +237,5 @@ async function story(){
   },180);
 }
 story();
+});
 </script>
