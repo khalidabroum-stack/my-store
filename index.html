@@ -158,32 +158,38 @@ function trkSend(){if(TRK.sent)return;var s=Math.round((Date.now()-TRK.start)/10
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')trkSend()});addEventListener('pagehide',trkSend);
 (function(){var items=document.querySelectorAll('.image-panel,.offer-title,.offer-choice,.q-box,.a-box,.audio-box,.final-cta h2,.final-cta button');var dirs=['from-right','from-left','from-bottom','zoom'];items.forEach((el,i)=>{el.classList.add('reveal',el.tagName==='BUTTON'?'zoom':dirs[i%4]);el.style.transitionDelay=(i%3*90)+'ms'});var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.15});items.forEach(el=>obs.observe(el))})();
 </script><div id="mascot">
-  <div id="bubble">مرحبا بيك! 👋</div>
+  <div id="bubble">مرحبا! 👋</div>
   <div id="mimg"></div>
 </div>
 
 <style>
-#mascot{position:fixed;z-index:9999;width:100px;text-align:center;font-family:Arial;pointer-events:none;transition:left .7s ease,top .7s ease}
-#bubble{display:inline-block;background:#fff;color:#111;padding:5px 8px;border-radius:12px;margin-bottom:2px;box-shadow:0 4px 15px rgba(0,0,0,.2);font-weight:bold;font-size:11px;white-space:nowrap}
-#mimg{width:100px;height:140px;background-repeat:no-repeat;background-size:400% 100%}
+#mascot{position:fixed;z-index:9999;text-align:center;font-family:Arial;pointer-events:none;transition:left .7s ease,top .7s ease}
+#bubble{display:inline-block;background:#fff;color:#111;padding:2px 5px;border-radius:8px;margin-bottom:1px;box-shadow:0 3px 10px rgba(0,0,0,.2);font-weight:bold;font-size:8px;white-space:nowrap}
+#mimg{background-repeat:no-repeat;background-size:400% 100%}
 </style>
 
 <script>
 const mascot=document.getElementById('mascot');
 const mimg=document.getElementById('mimg');
 const bubble=document.getElementById('bubble');
-const btn=[...document.querySelectorAll('button,a')].find(e=>e.textContent.includes('اطلب'));
-let x,y;
-if(btn){
-  const r=btn.getBoundingClientRect();
-  x=r.left+r.width/2-50;
-  y=r.top-150;
-}else{
-  x=innerWidth-120;
-  y=innerHeight-260;
-}
-x=Math.max(0,Math.min(x,innerWidth-110));
-y=Math.max(10,Math.min(y,innerHeight-210));
+
+const btns=[...document.querySelectorAll('button,a')].filter(e=>e.textContent.includes('اطلب'));
+const btn=btns.sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top)[0];
+const r=btn.getBoundingClientRect();
+
+/* طول الشخصية = طول البوطون */
+const H=r.height;
+const W=Math.round(H*0.72);
+mascot.style.width=W+'px';
+mimg.style.width=W+'px';
+mimg.style.height=H+'px';
+
+let x=r.left+r.width/2-W/2;
+let y=r.top-H-18;
+const groundY=r.bottom-H-18;
+const minX=r.right+3;
+const maxX=innerWidth*0.46;
+
 mascot.style.left=x+'px';
 mascot.style.top=y+'px';
 
@@ -194,18 +200,21 @@ function frame(sheet,i){
 const wait=t=>new Promise(s=>setTimeout(s,t));
 
 async function story(){
-  bubble.textContent='مرحبا بيك! 👋';
+  bubble.textContent='مرحبا! 👋';
   frame('down',0);await wait(3000);
 
   bubble.textContent='غادي نهود...';
   frame('down',1);await wait(800);
 
   frame('down',2);
-  y+=70;mascot.style.top=y+'px';
+  x=minX;y=(y+groundY)/2;
+  mascot.style.left=x+'px';
+  mascot.style.top=y+'px';
   await wait(900);
 
   frame('down',3);
-  y+=55;mascot.style.top=y+'px';
+  y=groundY;
+  mascot.style.top=y+'px';
   await wait(900);
 
   bubble.textContent='علاش ما طلبتيش؟ 😤';
@@ -217,16 +226,16 @@ async function story(){
   bubble.textContent='صافي نضت! 😅';
   frame('up',3);await wait(900);
 
-  bubble.textContent='شوف العرض لتحت 👇';
+  bubble.textContent='اطلب دابا 👇';
   let i=0,dir=1,mi=0;
-  const msgs=['شوف العرض لتحت 👇','التوصيل مجاني 🚚','الدفع عند الاستلام ✅'];
+  const msgs=['اطلب دابا 👇','التوصيل مجاني 🚚','الدفع عند الاستلام ✅'];
   setInterval(()=>{mi=(mi+1)%msgs.length;bubble.textContent=msgs[mi]},3000);
 
   setInterval(()=>{
     frame('walk',i++%4);
-    x+=dir*14;
-    if(x>innerWidth-110)dir=-1;
-    if(x<0)dir=1;
+    x+=dir*4;
+    if(x>=maxX){x=maxX;dir=-1}
+    if(x<=minX){x=minX;dir=1}
     mascot.style.transition='left .18s linear';
     mascot.style.left=x+'px';
     mimg.style.transform=dir===1?'scaleX(1)':'scaleX(-1)';
