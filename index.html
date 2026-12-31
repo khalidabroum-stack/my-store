@@ -41,10 +41,7 @@
 .field input{width:100%;height:46px;padding:0 44px 0 13px;border:2px solid #d8cdb2;border-radius:13px;font-size:16px;font-family:Cairo,sans-serif;background:#fff;color:#1E3A3F;outline:none;text-align:right}
 .field input:focus{border-color:#078B91;box-shadow:0 0 0 4px rgba(7,139,145,.13)}
 #phone{direction:ltr;text-align:right;letter-spacing:1px}
-.submit-btn{width:100%;min-height:52px;border:0;border-radius:15px;background:linear-gradient(90deg,#0A7C86,#159A6C);color:#fff;font-size:18px;font-weight:900;font-family:Cairo,sans-serif;cursor:pointer}
-.btn-wrap{position:relative;margin-top:52px}
-.mascot-bubble2{position:absolute;bottom:calc(100% + 42px);right:84px;z-index:6;background:#fff;color:#0A7C86;border:1.5px solid #d9c48f;font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px rgba(99,82,38,.18)}
-.mascot-img{position:absolute;bottom:calc(100% - 24px);right:8px;width:82px;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(99,82,38,.25))}
+.submit-btn{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:15px;background:linear-gradient(90deg,#0A7C86,#159A6C);color:#fff;font-size:18px;font-weight:900;font-family:Cairo,sans-serif;cursor:pointer}
 .form-note{text-align:center;color:#6d6249;font-size:13px;font-weight:700;margin:7px 0 0}
 .flow-page{display:none}.flow-page.active{display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:200;height:100dvh;overflow:hidden;background:#fff}
 .flow-card{flex:1;width:100%;max-width:560px;height:100dvh;min-height:0;margin:auto;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -57,7 +54,13 @@
 body.flow-active .sticky-cta,body.flow-active .calmida-marquee{display:none!important}
 .sticky-inner{width:min(100%,560px);margin:auto;display:flex;align-items:center;justify-content:space-between}
 .sticky-title{margin:0;font-size:19px;font-weight:800}.sticky-sub{margin:0;color:#6B6B6B;font-size:14px}
-.sticky-btn{padding:10px 22px;border-radius:12px;background:linear-gradient(90deg,#0A7C86,#159A6C);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+.sticky-btn{display:inline-block;padding:10px 22px;border-radius:12px;background:linear-gradient(90deg,#0A7C86,#159A6C);color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+.sticky-btn-wrap{position:relative}
+.mascot-bubble2{position:absolute;background:#fff;color:#0A7C86;border:1.5px solid #d9c48f;font-weight:900;padding:3px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px rgba(99,82,38,.18)}
+.mascot-img{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(99,82,38,.25))}
+.mascot-layer{transition:opacity .28s ease-in-out}
+.sticky-mascot{bottom:calc(100% - 18px);right:2px;width:58px;z-index:6}
+.sticky-bubble{bottom:calc(100% + 24px);right:54px;z-index:7;font-size:11px}
 .audio-box{width:100%;max-width:560px;margin:auto;padding:20px 16px;background:#F6F1E3;text-align:center}
 .audio-title{margin:0 0 14px;color:#0A7C86;font-size:24px;font-weight:900}
 .audio-card{background:#fff;border:1px solid #e4dac3;border-radius:22px;padding:16px}
@@ -143,11 +146,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div class="field"><label>الاسم الكامل</label><div class="input-wrap"><input id="full_name" placeholder="مثال: محمد بنعلي" autocomplete="name"><span class="input-icon">👤</span></div></div>
 <div class="field"><label>رقم التيليفون</label><div class="input-wrap"><input id="phone" type="tel" placeholder="06 XX XX XX XX" autocomplete="tel" inputmode="tel"><span class="input-icon">📱</span></div></div>
 <p id="formError" class="form-error"></p>
-<div class="btn-wrap">
-<div class="mascot-bubble2" id="mascotBubble">باباي 👋</div>
-<img class="mascot-img" id="mascotImg" src="mascot3.webp">
 <button type="submit" class="submit-btn">أكّد الطلب ديالي ✓</button>
-</div>
 <p class="form-note">💵 ما تخلص والو دابا، الخلاص حتى يوصلك لباب دارك</p>
 </form></div>
 <div class="q-box"><h2>علاش كتحس بالألم في الركبة؟</h2></div>
@@ -201,7 +200,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div><div style="font-size:22px;line-height:1.2">📞</div>نعيطو ليك</div><div><div style="font-size:22px;line-height:1.2">📦</div>نغلفو طلبك</div><div><div style="font-size:22px;line-height:1.2">🚚</div>توصيل فابور</div><div><div style="font-size:22px;line-height:1.2">💵</div>قلب وعاد خلص</div></div>
 <p id="thanksCall" style="margin:6px 0 0;background:linear-gradient(135deg,#fff6da,#ffeebd);border:1.5px solid #e8a33d;color:#6b4a00;font-weight:900;font-size:clamp(11px,3.4vw,13.5px);line-height:1.5;border-radius:16px;padding:8px 10px;box-shadow:0 10px 22px rgba(232,163,61,.25)"></p>
 </section></main>
-<div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><div><p class="sticky-title">راحة المفاصل</p><p class="sticky-sub">الدفع عند الاستلام</p></div><a class="sticky-btn" href="#order-after-hero">اطلب الآن</a></div></div>
+<div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><div><p class="sticky-title">راحة المفاصل</p><p class="sticky-sub">الدفع عند الاستلام</p></div><div class="sticky-btn-wrap"><div class="mascot-bubble2 sticky-bubble" id="mascotBubble">باباي 👋</div><img class="mascot-img mascot-layer sticky-mascot" id="mascotImgA" src="mascot3.webp"><img class="mascot-img mascot-layer sticky-mascot" id="mascotImgB" src="mascot1.webp" style="opacity:0"><a class="sticky-btn" href="#order-after-hero">اطلب الآن</a></div></div></div>
 <button id="helpBtn" onclick="openSurveyManual()">💬 عندك مشكل؟ صيفطو لينا</button>
 <div id="leadPopup" class="popup-overlay"><div class="lead-box">
 <button class="lead-close" onclick="closeLead()">×</button>
@@ -349,31 +348,35 @@ var audioIsPlaying=false;
 function playAudio(){if(audioIsPlaying){myAudio.pause();audioIcon.textContent='▶';audioText.textContent='برك وسمع بصوتها';audioBox.classList.remove('playing');audioIsPlaying=false}else{myAudio.play();audioIcon.textContent='⏸';audioText.textContent='الصوت خدام...';audioBox.classList.add('playing');audioIsPlaying=true;myAudio.onended=function(){audioIcon.textContent='▶';audioText.textContent='عاود سمع';audioBox.classList.remove('playing');audioIsPlaying=false}}}
 document.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.classList.add('btn-clicked');if(navigator.vibrate)navigator.vibrate(30);setTimeout(function(){b.classList.remove('btn-clicked')},400)})});
 (function(){
-  var img=document.getElementById('mascotImg');
+  var A=document.getElementById('mascotImgA');
+  var B=document.getElementById('mascotImgB');
   var bubble=document.getElementById('mascotBubble');
-  if(!img)return;
+  if(!A||!B)return;
   ['mascot1.webp','mascot2.webp','mascot3.webp','mascot4.webp','mascot5.webp','mascot6.webp'].forEach(function(s){var i=new Image();i.src=s});
   var seq=[
+    ['mascot3.webp','باباي 👋',1100],
+    ['mascot1.webp','باباي 👋',450],
     ['mascot3.webp','باباي 👋',900],
-    ['mascot1.webp','باباي 👋',350],
-    ['mascot3.webp','باباي 👋',700],
-    ['mascot2.webp','',180],
-    ['mascot1.webp','',500],
-    ['mascot5.webp','شوف هنا',650],
-    ['mascot4.webp','هنا فين تكليكي 👇',800],
-    ['mascot6.webp','هنا فين تكليكي 👇',800],
-    ['mascot4.webp','هنا فين تكليكي 👇',800],
-    ['mascot1.webp','',600],
-    ['mascot2.webp','',180]
+    ['mascot2.webp','',260],
+    ['mascot1.webp','',700],
+    ['mascot5.webp','شوف هنا',850],
+    ['mascot4.webp','هنا فين تكليكي 👇',1000],
+    ['mascot6.webp','هنا فين تكليكي 👇',1000],
+    ['mascot4.webp','هنا فين تكليكي 👇',1000],
+    ['mascot1.webp','',800],
+    ['mascot2.webp','',260]
   ];
-  var k=0;
+  var k=0,front=A,back=B;
   function next(){
     var s=seq[k%seq.length];k++;
-    img.src=s[0];
+    back.src=s[0];
+    back.style.opacity='1';
+    front.style.opacity='0';
+    var t=front;front=back;back=t;
     if(s[1]&&bubble)bubble.textContent=s[1];
     setTimeout(next,s[2]);
   }
-  next();
+  setTimeout(next,900);
 })();
 var TRK={start:Date.now(),maxScroll:0,lastSection:'صورة-البداية',sections:[],clicks:[],formField:'',formStarted:false,sent:false};
 addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;if(m>0)TRK.maxScroll=Math.max(TRK.maxScroll,Math.min(100,Math.round(scrollY/m*100)))},{passive:true});
