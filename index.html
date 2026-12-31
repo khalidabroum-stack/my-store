@@ -226,8 +226,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div class="win-timer-pill">⏰ باقي ليك <span id="winTimer">60</span> ثانية</div>
 <button id="winBtn" onclick="closeWin()">شوف الهدية ديالك 🎁</button>
 <div class="win-perks"><span>🚚 توصيل مجاني</span><span>💵 الدفع عند الاستلام</span><span>🛡️ ضمان 30 يوم</span></div>
-</div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</div></div></div><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbz1gpxtDFdH9GNXtAvFyldhxrfHHDuxOe_UOM33M0sB5-2p8Tt0uErgN3NQxyW5jz9N/exec";
 let orderData=null,selectedQty=2,offerPicked=false,orderStarted=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,winOpened=false,winAutoTimer=null,winInterval=null;
@@ -247,8 +246,9 @@ function validatePhone(raw){var p=(raw||"").replace(/[^0-9]/g,"");if(!p)return s
 function updateOfferUI(){document.querySelectorAll(".offer-choice").forEach(function(i){i.classList.toggle("selected",+i.dataset.value===selectedQty)})}
 function openOrderForm(){updateOfferUI();if(window.fbq)fbq('track','InitiateCheckout',{value:prices[selectedQty],currency:'MAD'});orderFormInfo.scrollIntoView({behavior:"smooth"});setTimeout(function(){full_name.focus()},650)}
 function goToOffer(){document.getElementById("order-after-hero").scrollIntoView({behavior:"smooth"})}
+function goToForm(){orderFormInfo.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){full_name.focus()},700)}
 document.querySelectorAll(".offer-choice").forEach(function(c){c.addEventListener('click',function(){selectedQty=+c.dataset.value;offerPicked=true;openOrderForm()})});
-document.querySelectorAll(".image-panel.clickable").forEach(function(p){p.addEventListener('click',goToOffer)});
+document.querySelectorAll(".image-panel").forEach(function(p){p.addEventListener('click',goToForm)});
 stickyCta.querySelector("a").addEventListener('click',function(e){e.preventDefault();goToOffer()});
 setInterval(function(){if(!document.body.classList.contains('flow-active'))stickyCta.style.display='block'},300);
 function openLegal(t){if(orderStarted||document.body.classList.contains('flow-active'))return false;alert(t+'\n\nCalmida\nالتوصيل مجاني، الدفع عند الاستلام، وضمان 30 يوم.');return false}
