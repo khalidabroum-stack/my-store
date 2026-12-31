@@ -41,6 +41,13 @@
 .field input:focus{border-color:#078B91;box-shadow:0 0 0 4px rgba(7,139,145,.13)}
 #phone{direction:ltr;text-align:right;letter-spacing:1px}
 .submit-btn{width:100%;min-height:52px;border:0;border-radius:15px;background:linear-gradient(90deg,#0A7C86,#159A6C);color:#fff;font-size:18px;font-weight:900;font-family:Cairo,sans-serif;cursor:pointer}
+.btn-wrap{position:relative;margin-top:78px}
+.mascot-img{position:absolute;bottom:calc(100% - 14px);right:10px;width:112px;z-index:5;pointer-events:none;transform-origin:50% 92%;animation:mascotHead 1.3s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(99,82,38,.25))}
+.mascot-bubble2{position:absolute;bottom:calc(100% + 72px);right:104px;z-index:6;background:#fff;color:#0A7C86;border:1.5px solid #d9c48f;font-size:13px;font-weight:900;padding:4px 12px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px rgba(99,82,38,.18);animation:bubbleBob 1.4s ease-in-out infinite}
+.mascot-hand{position:absolute;bottom:calc(100% - 24px);right:6px;z-index:6;font-size:26px;pointer-events:none;animation:handPoint .75s ease-in-out infinite}
+@keyframes mascotHead{0%,100%{transform:rotate(-5deg) translateY(2px)}50%{transform:rotate(5deg) translateY(-4px)}}
+@keyframes bubbleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes handPoint{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .form-note{text-align:center;color:#6d6249;font-size:13px;font-weight:700;margin:7px 0 0}
 .flow-page{display:none}.flow-page.active{display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:200;height:100dvh;overflow:hidden;background:#fff}
 .flow-card{flex:1;width:100%;max-width:560px;height:100dvh;min-height:0;margin:auto;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -139,7 +146,12 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div class="field"><label>الاسم الكامل</label><div class="input-wrap"><input id="full_name" placeholder="مثال: محمد بنعلي" autocomplete="name"><span class="input-icon">👤</span></div></div>
 <div class="field"><label>رقم التيليفون</label><div class="input-wrap"><input id="phone" type="tel" placeholder="06 XX XX XX XX" autocomplete="tel" inputmode="tel"><span class="input-icon">📱</span></div></div>
 <p id="formError" class="form-error"></p>
+<div class="btn-wrap">
+<div class="mascot-bubble2">شوف هنا 👇</div>
+<img class="mascot-img" src="mascot.webp" alt="">
+<div class="mascot-hand">👇</div>
 <button type="submit" class="submit-btn">أكّد الطلب ديالي ✓</button>
+</div>
 <p class="form-note">💵 ما تخلص والو دابا، الخلاص حتى يوصلك لباب دارك</p>
 </form></div>
 <div class="q-box"><h2>علاش كتحس بالألم في الركبة؟</h2></div>
@@ -211,7 +223,6 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <button class="survey-reason" onclick="pickReason('ما فهمتش المنتج مزيان')">❓ ما فهمتش المنتج مزيان</button>
 <button class="survey-reason" onclick="pickReason('خايف ما يوصلنيش')">🚚 خايف ما يوصلنيش</button>
 <button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button>
-<button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button>
 <button class="lead-no" onclick="declineClick(this,closeSurvey)">لا شكراً، سد</button></div>
 <div id="surveyDoneBox" style="display:none"><h2 id="surveyTitle">شكراً على رأيك 🙏</h2><p id="surveyText"></p>
 <button class="survey-send" onclick="surveyToOrder()">بغيت عبوة وحدة بـ 249 درهم</button>
@@ -227,7 +238,8 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div class="win-timer-pill">⏰ باقي ليك <span id="winTimer">60</span> ثانية</div>
 <button id="winBtn" onclick="closeWin()">شوف الهدية ديالك 🎁</button>
 <div class="win-perks"><span>🚚 توصيل مجاني</span><span>💵 الدفع عند الاستلام</span><span>🛡️ ضمان 30 يوم</span></div>
-</div></div></div><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbz1gpxtDFdH9GNXtAvFyldhxrfHHDuxOe_UOM33M0sB5-2p8Tt0uErgN3NQxyW5jz9N/exec";
 let orderData=null,selectedQty=2,offerPicked=false,orderStarted=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,winOpened=false,winAutoTimer=null,winInterval=null;
@@ -276,7 +288,6 @@ function submitSurveyMsg(){sendSurveyOnce();surveyTitle.textContent='✅ وصل�
 function showWin(){winOpened=false;winVideo.pause();winVideo.currentTime=0;winVideo.style.display='none';winGiftImg.style.display='block';winBtn.style.display='none';winTitle.innerHTML='مبروك <span dir="ltr">'+orderData.full_name.split(/\s+/)[0]+'</span>! راك فزت';winText.textContent='نتا هو الزبون رقم 2000 ديال CALMIDA 🎉';winPopup.style.display='flex';fireConfetti();winAutoTimer=setTimeout(openGift,500);var t=60;winTimer.textContent=t;clearInterval(winInterval);winInterval=setInterval(function(){winTimer.textContent=--t;if(t<=0)clearInterval(winInterval)},1000)}
 function openGift(){if(winOpened)return;winOpened=true;winGiftImg.style.display='none';winVideo.style.display='block';winVideo.play().catch(function(){});fireConfetti();setTimeout(function(){winBtn.style.display='block'},3400)}
 function closeWin(){clearInterval(winInterval);winVideo.pause();winPopup.style.display='none';showFlow("upsell1Page")}
-/* القاعدة: مذكر = سي / مؤنث = لالة، بلا لائحة أسماء */
 function isMan(name){
   var parts=(name||'').trim().split(/\s+/);
   var raw=parts[0]||'';
