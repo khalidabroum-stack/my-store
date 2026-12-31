@@ -211,6 +211,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <button class="survey-reason" onclick="pickReason('ما فهمتش المنتج مزيان')">❓ ما فهمتش المنتج مزيان</button>
 <button class="survey-reason" onclick="pickReason('خايف ما يوصلنيش')">🚚 خايف ما يوصلنيش</button>
 <button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button>
+<button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button>
 <button class="lead-no" onclick="declineClick(this,closeSurvey)">لا شكراً، سد</button></div>
 <div id="surveyDoneBox" style="display:none"><h2 id="surveyTitle">شكراً على رأيك 🙏</h2><p id="surveyText"></p>
 <button class="survey-send" onclick="surveyToOrder()">بغيت عبوة وحدة بـ 249 درهم</button>
@@ -322,7 +323,17 @@ function renderThanks(){
   var man=isMan(orderData.full_name);
   thanksCall.textContent='ما تنسا'+(man?'ش سي ':'يش لالة ')+first+'، خلي التيليفون ديالك حداك، غادي يعيطو ليك ناس التأكيد باش تأكد الطلبية ديالك 📞';
 }
-function submitOrder(){var skus=['articulaire-comp30'],qtes=[orderData.main_qty];if(orderData.upsell1){skus.push('joint-oil');qtes.push(1)}if(orderData.upsell2){skus.push(orderData.upsell2_type==='magnesium-men'?'magnesium':'sciatica');qtes.push(1)}orderData.sku=skus.join(' / ');orderData.qte=qtes.join('/');orderData.price=prices[orderData.main_qty]+(orderData.upsell1?99:0)+(orderData.upsell2?59:0);renderThanks();showFlow("thanksPage");fireConfetti();var id=makeEventId();if(window.fbq)fbq('track','Purchase',{value:orderData.price,currency:'MAD'},{eventID:id});sendCAPI('Purchase',orderData.price,orderData.phone,orderData.full_name,id);fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).catch(function(){})}
+function submitOrder(){
+  var skus=['articulaire-comp30'],qtes=[orderData.main_qty];
+  if(orderData.upsell1){skus.push('joint-oil');qtes.push(1)}
+  if(orderData.upsell2){skus.push(orderData.upsell2_type==='magnesium-men'?'magnesium-glycinate':'sciatica');qtes.push(1)}
+  orderData.sku=skus.join(' / ');
+  orderData.qte=qtes.join('/');
+  orderData.price=prices[orderData.main_qty]+(orderData.upsell1?99:0)+(orderData.upsell2?59:0);
+  renderThanks();showFlow("thanksPage");fireConfetti();
+  var id=makeEventId();if(window.fbq)fbq('track','Purchase',{value:orderData.price,currency:'MAD'},{eventID:id});sendCAPI('Purchase',orderData.price,orderData.phone,orderData.full_name,id);
+  fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).catch(function(){});
+}
 orderFormInfo.onsubmit=function(e){e.preventDefault();clearFormError();var n=validateName(full_name.value);if(!n)return;var p=validatePhone(phone.value);if(!p)return;orderStarted=true;trapBack();clearTimeout(surveyTimer);leadPopup.style.display='none';surveyPopup.style.display='none';helpBtn.style.display='none';orderData={full_name:n,phone:p,main_qty:selectedQty,upsell1:false,upsell2:false,upsell2_type:isMan(n)?'magnesium-men':'sciatica-women'};var id=makeEventId();if(window.fbq){fbq('track','Lead',{value:prices[selectedQty],currency:'MAD'},{eventID:id});fbq('track','CompleteRegistration',{value:prices[selectedQty],currency:'MAD'})}sendCAPI('Lead',prices[selectedQty],p,n,id);showWin()};
 acceptUpsell1.addEventListener('click',function(){orderData.upsell1=true;goUpsell2()});
 skipUpsell1.addEventListener('click',function(){declineClick(this,goUpsell2)});
