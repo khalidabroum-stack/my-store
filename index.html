@@ -41,13 +41,17 @@
 .field input:focus{border-color:#078B91;box-shadow:0 0 0 4px rgba(7,139,145,.13)}
 #phone{direction:ltr;text-align:right;letter-spacing:1px}
 .submit-btn{width:100%;min-height:52px;border:0;border-radius:15px;background:linear-gradient(90deg,#0A7C86,#159A6C);color:#fff;font-size:18px;font-weight:900;font-family:Cairo,sans-serif;cursor:pointer}
-.btn-wrap{position:relative;margin-top:78px}
-.mascot-img{position:absolute;bottom:calc(100% - 14px);right:10px;width:112px;z-index:5;pointer-events:none;transform-origin:50% 92%;animation:mascotHead 1.3s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(99,82,38,.25))}
-.mascot-bubble2{position:absolute;bottom:calc(100% + 72px);right:104px;z-index:6;background:#fff;color:#0A7C86;border:1.5px solid #d9c48f;font-size:13px;font-weight:900;padding:4px 12px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px rgba(99,82,38,.18);animation:bubbleBob 1.4s ease-in-out infinite}
-.mascot-hand{position:absolute;bottom:calc(100% - 24px);right:6px;z-index:6;font-size:26px;pointer-events:none;animation:handPoint .75s ease-in-out infinite}
-@keyframes mascotHead{0%,100%{transform:rotate(-5deg) translateY(2px)}50%{transform:rotate(5deg) translateY(-4px)}}
-@keyframes bubbleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes handPoint{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.btn-wrap{position:relative;margin-top:48px}
+.mascot-bubble2{position:absolute;bottom:calc(100% + 34px);right:72px;z-index:6;background:#fff;color:#0A7C86;border:1.5px solid #d9c48f;font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px rgba(99,82,38,.18)}
+.mascot-svg2{position:absolute;bottom:calc(100% - 26px);right:8px;width:82px;z-index:5;pointer-events:none;overflow:visible;filter:drop-shadow(0 6px 10px rgba(99,82,38,.25))}
+.m-head{transform-origin:60px 54px;animation:mHead 2s ease-in-out infinite}
+.m-eye{transform-origin:center;transform-box:fill-box;animation:mBlink 3.2s infinite}
+.m-arm-point{transform-origin:86px 84px;animation:mPoint 1s ease-in-out infinite}
+.m-arm-wave{transform-origin:34px 84px;animation:mWave 1.4s ease-in-out infinite}
+@keyframes mHead{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(1px)}}
+@keyframes mBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes mPoint{0%,100%{transform:rotate(0deg)}50%{transform:rotate(18deg)}}
+@keyframes mWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-24deg)}75%{transform:rotate(10deg)}}
 .form-note{text-align:center;color:#6d6249;font-size:13px;font-weight:700;margin:7px 0 0}
 .flow-page{display:none}.flow-page.active{display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:200;height:100dvh;overflow:hidden;background:#fff}
 .flow-card{flex:1;width:100%;max-width:560px;height:100dvh;min-height:0;margin:auto;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -148,8 +152,23 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <p id="formError" class="form-error"></p>
 <div class="btn-wrap">
 <div class="mascot-bubble2">شوف هنا 👇</div>
-<img class="mascot-img" src="mascot.webp" alt="">
-<div class="mascot-hand">👇</div>
+<svg class="mascot-svg2" viewBox="0 0 120 112">
+<g class="m-arm-wave"><path d="M34 86 Q14 80 12 58" fill="none" stroke="#4CAF50" stroke-width="11" stroke-linecap="round"/><circle cx="12" cy="54" r="8" fill="#66BB6A"/></g>
+<path d="M30 112 L36 78 Q60 68 84 78 L90 112 Z" fill="#fff" stroke="#D9C48F" stroke-width="2"/>
+<path d="M48 76 L60 96 L72 76 L66 112 L54 112 Z" fill="#E6F7F7"/>
+<path d="M44 78 Q44 98 60 98 Q76 98 76 78" fill="none" stroke="#0A7C86" stroke-width="3"/>
+<circle cx="60" cy="101" r="6" fill="#C9A45C" stroke="#0A7C86" stroke-width="2"/>
+<g class="m-head">
+<path d="M60 4 C88 14 96 42 82 62 C70 78 50 78 38 62 C24 42 32 14 60 4Z" fill="#66BB6A" stroke="#2E7D32" stroke-width="2.5"/>
+<path d="M60 8 Q58 38 60 68" fill="none" stroke="#2E7D32" stroke-width="2" opacity=".55"/>
+<circle class="m-eye" cx="49" cy="42" r="5" fill="#123"/>
+<circle class="m-eye" cx="71" cy="42" r="5" fill="#123"/>
+<circle cx="50.5" cy="40" r="1.6" fill="#fff"/>
+<circle cx="72.5" cy="40" r="1.6" fill="#fff"/>
+<path d="M50 56 Q60 63 70 56" fill="none" stroke="#123" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g class="m-arm-point"><path d="M86 86 Q104 92 102 106" fill="none" stroke="#4CAF50" stroke-width="11" stroke-linecap="round"/><circle cx="102" cy="108" r="7" fill="#66BB6A"/></g>
+</svg>
 <button type="submit" class="submit-btn">أكّد الطلب ديالي ✓</button>
 </div>
 <p class="form-note">💵 ما تخلص والو دابا، الخلاص حتى يوصلك لباب دارك</p>
@@ -238,8 +257,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div class="win-timer-pill">⏰ باقي ليك <span id="winTimer">60</span> ثانية</div>
 <button id="winBtn" onclick="closeWin()">شوف الهدية ديالك 🎁</button>
 <div class="win-perks"><span>🚚 توصيل مجاني</span><span>💵 الدفع عند الاستلام</span><span>🛡️ ضمان 30 يوم</span></div>
-</div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</div></div></div><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbz1gpxtDFdH9GNXtAvFyldhxrfHHDuxOe_UOM33M0sB5-2p8Tt0uErgN3NQxyW5jz9N/exec";
 let orderData=null,selectedQty=2,offerPicked=false,orderStarted=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,winOpened=false,winAutoTimer=null,winInterval=null;
