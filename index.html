@@ -183,7 +183,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div style="color:#0A7C86;letter-spacing:8px;font-weight:900;font-size:17px">CALMIDA</div>
 <div style="width:56px;height:56px;margin:8px auto 0;border-radius:50%;border:2px solid #c9a45c;padding:5px;box-shadow:0 0 0 4px #F6F1E3,0 0 0 5.5px #e4d3a3"><div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#159A6C,#0A7C86 70%);color:#fff;font-size:27px;line-height:44px;box-shadow:0 10px 22px rgba(10,124,134,.35)">✓</div></div>
 <h2 id="thanksTitle" style="color:#0A7C86;margin:9px 0 2px;font-size:clamp(15px,4.6vw,20px);line-height:1.35;white-space:nowrap;font-weight:900"></h2>
-<p style="margin:2px 0 9px;font-weight:800;font-size:clamp(11.5px,3.5vw,14px);white-space:nowrap;color:#756d5d">🎁 بما أنك خديتي الهدية، استافدتي من تخفيض كبير</p>
+<p style="margin:2px 0 14px;font-weight:800;font-size:clamp(11.5px,3.5vw,14px);white-space:nowrap;color:#756d5d">🎁 بما أنك خديتي الهدية، استافدتي من تخفيض كبير</p>
 <div id="thanksItems" style="display:grid;gap:10px"></div>
 <div style="background:linear-gradient(135deg,#075E66,#0A7C86 55%,#159A6C);border:1.5px solid #c9a45c;border-radius:24px;padding:10px 8px;margin-top:9px;color:#fff;box-shadow:0 16px 32px rgba(10,124,134,.3)">
 <p style="margin:0;font-weight:800;font-size:clamp(13px,4vw,16px);white-space:nowrap">🚚 التوصيل حتى لباب الدار: <span style="color:#e8c9a0">فابور 0 درهم</span></p>
@@ -191,7 +191,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <p style="margin:0;font-weight:900;font-size:clamp(11.5px,3.6vw,15px);white-space:nowrap">💵 قلب السلعة ديالك مزيان، وعاد خلص عند الاستلام</p></div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:9px;background:#fffdf6;border:1.5px solid #d9c48f;border-radius:20px;padding:8px 2px;font-size:11px;white-space:nowrap;font-weight:900;color:#0A7C86;line-height:1.5">
 <div><div style="font-size:22px;line-height:1.2">📞</div>نعيطو ليك</div><div><div style="font-size:22px;line-height:1.2">📦</div>نغلفو طلبك</div><div><div style="font-size:22px;line-height:1.2">🚚</div>توصيل فابور</div><div><div style="font-size:22px;line-height:1.2">💵</div>قلب وعاد خلص</div></div>
-<p id="thanksCall" style="margin:8px 0 0;background:linear-gradient(135deg,#fff6da,#ffeebd);border:1.5px solid #e8a33d;color:#6b4a00;font-weight:900;font-size:clamp(12px,3.7vw,14.5px);line-height:1.6;border-radius:16px;padding:9px 10px;box-shadow:0 10px 22px rgba(232,163,61,.25)"></p>
+<p id="thanksCall" style="margin:6px 0 0;background:linear-gradient(135deg,#fff6da,#ffeebd);border:1.5px solid #e8a33d;color:#6b4a00;font-weight:900;font-size:clamp(11px,3.4vw,13.5px);line-height:1.5;border-radius:16px;padding:8px 10px;box-shadow:0 10px 22px rgba(232,163,61,.25)"></p>
 </section></main>
 <div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><div><p class="sticky-title">راحة المفاصل</p><p class="sticky-sub">الدفع عند الاستلام</p></div><a class="sticky-btn" href="#order-after-hero">اطلب الآن</a></div></div>
 <button id="helpBtn" onclick="openSurveyManual()">💬 عندك مشكل؟ صيفطو لينا</button>
@@ -307,9 +307,9 @@ function renderThanks(){
   var total=0;
   thanksItems.innerHTML=items.map(function(i){
     total+=i.price;
-    return '<div style="position:relative;background:#fffdf6;border:1.5px solid #d9c48f;border-radius:24px;padding:9px;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 12px 26px rgba(99,82,38,.13)">'
-      +'<div style="position:absolute;top:10px;left:10px;z-index:2;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:10px;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 14px rgba(99,82,38,.2)">'+i.badge+'</div>'
-      +'<img src="'+i.img+'" style="display:block;width:100%;height:15.5dvh;object-fit:'+i.fit+';object-position:center;background:#fffdf6;border-radius:16px">'
+    return '<div style="position:relative;background:#fffdf6;border:1.5px solid #d9c48f;border-radius:24px;padding:9px 7px;overflow:visible;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 12px 26px rgba(99,82,38,.13)">'
+      +'<div style="position:absolute;top:-12px;left:-8px;z-index:2;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:9.5px;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 14px rgba(99,82,38,.2)">'+i.badge+'</div>'
+      +'<img src="'+i.img+'" style="display:block;width:100%;height:13.5dvh;object-fit:'+i.fit+';object-position:center;background:#fffdf6;border-radius:16px">'
       +'<b style="color:#0A7C86;font-size:clamp(13px,4vw,19px);white-space:nowrap;font-weight:900;margin-top:6px;line-height:1.35">'+i.name+'</b>'
       +'<span style="color:#756d5d;font-weight:800;font-size:clamp(9.5px,3vw,13px);white-space:nowrap">'+i.sub+'</span>'
       +'<div style="display:flex;direction:ltr;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:8px;background:linear-gradient(90deg,#0A7C86,#159A6C);border-radius:99px;padding:6px 2px;font-weight:900;color:#fff;font-size:clamp(12px,3.8vw,21px);white-space:nowrap;box-shadow:0 10px 20px rgba(10,124,134,.3)">'
