@@ -17,18 +17,22 @@
 .order-section{width:100%;max-width:560px;margin:auto;padding:16px 12px;background:#F6F1E3;scroll-margin-top:48px}
 .order-card{position:relative;padding:16px 14px;border:1.5px solid #d9c48f;border-radius:26px;background:linear-gradient(180deg,#fffdf6,#faf3df 55%,#f3ead2);box-shadow:0 20px 46px rgba(99,82,38,.16)}
 .offer-title{text-align:center;font-size:25px;font-weight:900;color:#0A7C86;margin:0 0 12px}
-.offer-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.offer-choice-new{position:relative;width:100%;padding:7px;border:1.5px solid #d9c48f;border-radius:22px;background:#fffdf6;cursor:pointer;text-align:center;font-family:Cairo,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 12px 26px rgba(99,82,38,.13);overflow:hidden}
+.offer-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.offer-choice-new{position:relative;width:100%;height:100%;padding:7px;border:1.5px solid #d9c48f;border-radius:22px;background:#fffdf6;cursor:pointer;text-align:center;font-family:Cairo,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 12px 26px rgba(99,82,38,.13);overflow:hidden}
 .offer-choice-new.selected,.offer-wide.selected{border:2.5px solid #078B91;background:#fffdf6;box-shadow:0 14px 30px rgba(7,139,145,.28)}
-.offer-choice-new img{width:100%;height:165px;object-fit:cover;object-position:center;border-radius:17px;margin:0;display:block}
-.offer-choice-new b{font-size:19px;color:#0A7C86;white-space:nowrap;font-weight:900;margin-top:9px;line-height:1.4}
+.offer-choice-new img{width:100%;height:150px;object-fit:cover;object-position:center;border-radius:17px;margin:0;display:block}
+.offer-choice-new b{font-size:19px;color:#0A7C86;white-space:nowrap;font-weight:900;margin-top:8px;line-height:1.35}
 .offer-wide{position:relative;width:100%;margin-top:14px;padding:7px;border:1.5px solid #d9c48f;border-radius:22px;background:#fffdf6;cursor:pointer;text-align:right;font-family:Cairo,sans-serif;display:flex;align-items:stretch;gap:10px;box-shadow:0 12px 26px rgba(99,82,38,.13);overflow:hidden}
-.offer-wide img{width:44%;height:auto;min-height:150px;flex:0 0 44%;object-fit:cover;border-radius:17px;display:block}
-.offer-info{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;line-height:1.4;flex:1;padding:8px 4px}.offer-info b{font-size:19px;color:#0A7C86;font-weight:900;margin-top:9px}
-.offer-badge{position:absolute;top:14px;left:14px;z-index:3;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:11.5px;font-weight:900;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 18px rgba(99,82,38,.2)}
-.offer-sub{font-size:13.5px;color:#756d5d;font-weight:800}
-.offer-price{display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:6px 8px;font-size:22px;font-weight:900;color:#0A7C86;white-space:nowrap}.offer-price s{font-size:15px;color:#999;font-weight:700}
+.offer-wide img{width:44%;height:auto;min-height:145px;flex:0 0 44%;object-fit:cover;border-radius:17px;display:block}
+.offer-info{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;line-height:1.4;flex:1;padding:8px 4px}.offer-info b{font-size:19px;color:#0A7C86;font-weight:900}
+.offer-badge{position:absolute;top:14px;left:14px;z-index:3;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:11.5px;font-weight:900;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 18px rgba(99,82,38,.2)}
+.offer-wide .offer-badge{right:14px;left:auto}
+.offer-wide .offer-check{left:14px;right:auto}
+.offer-sub{font-size:12.5px;color:#756d5d;font-weight:800;white-space:nowrap}
+.offer-price{display:flex;direction:ltr;align-items:center;justify-content:center;gap:8px;width:92%;margin-top:auto;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:4px 8px;font-size:20px;font-weight:900;color:#0A7C86;white-space:nowrap}
+.offer-price s{font-size:14px;color:#999;font-weight:700}
 .offer-save{background:#F6F1E3;color:#8a6d2f;border:1px solid #d9c48f;font-size:12px;font-weight:900;padding:2px 10px;border-radius:99px;margin-top:7px}
+.offer-save.empty{visibility:hidden}
 .offer-check{display:none;position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#12B5B0,#078B91);color:#fff;align-items:center;justify-content:center;font-weight:900;z-index:3;box-shadow:0 8px 18px rgba(7,139,145,.35)}.selected .offer-check{display:flex}
 .form-error{color:#D32F2F;font-weight:800;text-align:center;margin:8px 0;padding:9px;background:#FFF3E8;border-radius:12px;display:none}.form-error.show{display:block}
 .form-title{text-align:center;margin:12px 0 8px}.form-title h3{margin:0;color:#0A7C86;font-size:21px;font-weight:900}.form-title p{margin:1px 0 0;color:#756d5d;font-size:13px;font-weight:700}
@@ -136,7 +140,8 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <img src="pack1.webp">
 <b>باك شهر واحد</b>
 <span class="offer-sub">عبوة واحدة • 30 كبسولة</span>
-<span class="offer-price" dir="rtl">249 درهم</span>
+<span class="offer-price"><span>249 درهم</span></span>
+<span class="offer-save empty">وفّر 0 درهم</span>
 </button>
 <button class="offer-choice-new offer-choice selected" data-value="2">
 <span class="offer-badge">الأكثر<br>طلباً</span>
@@ -144,7 +149,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <img src="pack2.webp">
 <b>باك شهرين</b>
 <span class="offer-sub">عبوتان • 60 كبسولة</span>
-<span class="offer-price" dir="rtl">319 درهم <s>498</s></span>
+<span class="offer-price"><s>498</s><span>319 درهم</span></span>
 <span class="offer-save">وفّر 179 درهم</span>
 </button>
 </div>
@@ -155,7 +160,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <span class="offer-info">
 <b>باك 3 شهور</b>
 <span class="offer-sub">ثلاث عبوات • 90 كبسولة</span>
-<span class="offer-price" dir="rtl">399 درهم <s>747</s></span>
+<span class="offer-price"><s>747</s><span>399 درهم</span></span>
 <span class="offer-save">وفّر 348 درهم</span>
 </span>
 </button>
@@ -233,13 +238,13 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div style="width:64px;height:64px;margin:6px auto 0;border-radius:50%;border:1.5px solid #c9a45c;padding:5px;box-shadow:0 0 0 4px #F6F1E3,0 0 0 5.5px #e4d3a3">
 <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#159A6C,#0A7C86 70%);color:#fff;font-size:30px;line-height:52px;box-shadow:0 10px 22px rgba(10,124,134,.35)">✓</div>
 </div>
-<h2 id="thanksTitle" style="color:#0A7C86;margin:7px 0 1px;font-size:20px;line-height:1.35;white-space:nowrap;font-weight:900"></h2>
-<p style="margin:1px 0 8px;font-weight:800;font-size:13px;white-space:nowrap;color:#756d5d">🎁 بما أنك خديتي الهدية، استافدتي من تخفيض <span dir="ltr">-50% و -70%</span></p>
+<h2 id="thanksTitle" style="color:#0A7C86;margin:7px 0 1px;font-size:clamp(16px,4.7vw,20px);line-height:1.35;white-space:nowrap;font-weight:900"></h2>
+<p style="margin:1px 0 8px;font-weight:800;font-size:clamp(11px,3.4vw,13px);white-space:nowrap;color:#756d5d">🎁 بما أنك خديتي الهدية، استافدتي من تخفيض <span dir="ltr">-50% و -70%</span></p>
 <div id="thanksItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px"></div>
 <div style="background:linear-gradient(135deg,#075E66,#0A7C86 55%,#159A6C);border:1.5px solid #c9a45c;border-radius:20px;padding:10px 12px;margin-top:10px;color:#fff;box-shadow:0 16px 32px rgba(10,124,134,.3)">
 <p style="margin:0;font-weight:800;font-size:15px;white-space:nowrap">🚚 التوصيل حتى لباب الدار: <span style="color:#e8c9a0">فابور 0 درهم</span></p>
 <p style="margin:2px 0 0;font-size:20px;font-weight:900;white-space:nowrap">المجموع الكلي: <span id="thanksTotal" style="font-size:34px"></span> درهم</p>
-<p style="margin:0;font-weight:900;font-size:14.5px;white-space:nowrap">💵 قلب السلعة ديالك مزيان، وعاد خلص عند الاستلام</p>
+<p style="margin:0;font-weight:900;font-size:clamp(12.5px,3.9vw,14.5px);white-space:nowrap">💵 قلب السلعة ديالك مزيان، وعاد خلص عند الاستلام</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;background:#fffdf6;border:1.5px solid #d9c48f;border-radius:18px;padding:9px 4px;font-size:12px;font-weight:900;color:#0A7C86;line-height:1.45">
 <div><div style="width:38px;height:38px;margin:0 auto 3px;border:1.5px solid #c9a45c;border-radius:50%;font-size:17px;line-height:36px;background:#fff">📞</div>نعيطو ليك</div>
@@ -359,12 +364,12 @@ function renderThanks(){
     total+=i.price;
     return '<div style="position:relative;background:#fffdf6;border:1.5px solid #d9c48f;border-radius:18px;padding:5px;overflow:hidden;line-height:1.45;box-shadow:0 10px 22px rgba(99,82,38,.12)">'
       +'<div style="position:absolute;top:9px;left:9px;z-index:2;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:10px;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center">'+i.badge+'</div>'
-      +'<img src="'+i.img+'" style="display:block;width:100%;height:13.5dvh;object-fit:cover;object-position:center top;border-radius:13px">'
+      +'<img src="'+i.img+'" style="display:block;width:100%;height:16dvh;object-fit:contain;background:#fffdf6;border-radius:13px">'
       +'<div style="padding:6px 2px 2px"><b style="color:#0A7C86;font-size:15px;white-space:nowrap">'+i.name+'</b><br>'
       +'<span style="color:#756d5d;font-weight:800;font-size:12.5px;white-space:nowrap">'+i.gift+'</span>'
-      +'<div dir="rtl" style="margin-top:6px;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:4px 2px;font-weight:900;color:#0A7C86;font-size:16px;white-space:nowrap">'
-      +(i.old>i.price?'<del style="color:#999;font-size:12.5px">'+i.old+'</del> ← ':'')
-      +i.price+' درهم</div></div></div>';
+      +'<div style="display:flex;direction:ltr;align-items:center;justify-content:center;gap:6px;margin-top:6px;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:4px 2px;font-weight:900;color:#0A7C86;font-size:16px;white-space:nowrap">'
+      +(i.old>i.price?'<del style="color:#999;font-size:12.5px">'+i.old+'</del>':'')
+      +'<span>'+i.price+' درهم</span></div></div></div>';
   }).join('');
   thanksTotal.textContent=total;
 }
