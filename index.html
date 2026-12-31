@@ -202,18 +202,27 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 </div></section></main>
 
 <main class="flow-page" id="thanksPage" data-track="صفحة-الشكر">
-<section style="height:100dvh;overflow:hidden;width:100%;max-width:560px;margin:auto;background:#F6F1E3;padding:12px 14px;text-align:center;display:flex;flex-direction:column">
-<div style="width:44px;height:44px;margin:0 auto;border-radius:50%;background:#0A7C86;color:#fff;font-size:24px;line-height:44px">✓</div>
-<h2 id="thanksTitle" style="color:#0A7C86;margin:6px 0 2px;font-size:22px;line-height:1.4"></h2>
-<p id="thanksPhone" style="margin:0;color:#756d5d;font-weight:800"></p>
-<p style="margin:5px 0;font-weight:800;font-size:14px;line-height:1.5">بما أنك خديتي الهدية، استافدتي من تخفيض <span dir="ltr">-50%</span> و <span dir="ltr">-70%</span> 🎁</p>
-<div id="thanksItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px"></div>
-<div style="background:#fff;border:1.5px solid #d9c48f;border-radius:18px;padding:10px;margin-top:10px">
-<p style="margin:0">🚚 التوصيل حتى لباب الدار: <b style="color:#0A7C86">فابور 0 درهم</b></p>
-<h3 style="margin:4px 0;color:#0A7C86;font-size:24px">المجموع الكلي: <span id="thanksTotal"></span> درهم</h3>
+<section style="height:100dvh;overflow:hidden;width:100%;max-width:560px;margin:auto;background:radial-gradient(circle at 50% 0%,#fffdf6,#F6F1E3 55%);padding:14px 16px 12px;text-align:center;display:flex;flex-direction:column">
+<div style="color:#c9a45c;font-size:22px;line-height:1">❀</div>
+<div style="color:#0A7C86;letter-spacing:6px;font-weight:900;font-size:15px">CALMIDA</div>
+<div style="width:72px;height:72px;margin:10px auto 4px;border-radius:50%;border:2px solid #c9a45c;padding:5px">
+<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#12B5B0,#078B91);color:#fff;font-size:34px;line-height:58px;box-shadow:0 10px 24px rgba(7,139,145,.35)">✓</div>
+</div>
+<h2 id="thanksTitle" style="color:#0A7C86;margin:6px 0 2px;font-size:19px;line-height:1.4;white-space:nowrap"></h2>
+<p style="margin:2px 0 10px;font-weight:800;font-size:13px;white-space:nowrap;color:#756d5d">بما أنك خديتي الهدية، استافدتي من تخفيض <span dir="ltr">-50%</span> و <span dir="ltr">-70%</span> 🎁</p>
+<div id="thanksItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px"></div>
+<div style="background:linear-gradient(135deg,#0A7C86,#159A6C);border:1.5px solid #c9a45c;border-radius:20px;padding:12px;margin-top:12px;color:#fff;box-shadow:0 16px 34px rgba(10,124,134,.3)">
+<p style="margin:0;font-weight:800">🚚 التوصيل حتى لباب الدار: <span style="color:#e8c9a0">فابور 0 درهم</span></p>
+<h3 style="margin:2px 0;font-size:27px;font-weight:900">المجموع الكلي: <span id="thanksTotal"></span> درهم</h3>
 <p style="margin:0;font-weight:900">قلب السلعة ديالك مزيان، وعاد خلص عند الاستلام 💵</p>
 </div>
-<div style="background:#fff;border-radius:16px;padding:10px;margin-top:10px;font-weight:800;line-height:1.7">📞 غادي نعيطو ليك نأكدو الطلب، خلي تيليفونك مشتغل<br>🚚 التوصيل فابور حتى لباب دارك</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;font-size:12px;font-weight:900;color:#0A7C86;line-height:1.5">
+<div><div style="font-size:24px">📞</div>نعيطو ليك<br>نأكدو الطلب</div>
+<div><div style="font-size:24px">📦</div>نغلفو<br>طلبك بعناية</div>
+<div><div style="font-size:24px">🚚</div>توصيل فابور<br>حتى لدارك</div>
+<div><div style="font-size:24px">💵</div>قلب السلعة<br>وعاد خلص</div>
+</div>
+<p style="margin:12px auto 0;background:#fff;border:1px solid #e4dac3;border-radius:99px;padding:7px 18px;font-weight:900;color:#756d5d;font-size:13px">📱 المرجو إبقاء هاتفك مشتغل</p>
 </section></main>
 
 <div class="sticky-cta" id="stickyCta"><div class="sticky-inner">
@@ -315,7 +324,6 @@ function goUpsell2(){var man=isMan(orderData.full_name);orderData.upsell2_type=m
 function renderThanks(){
   var first=orderData.full_name.split(/\s+/)[0];
   thanksTitle.textContent='شكراً '+(isMan(orderData.full_name)?'سيد ':'سيدة ')+first+'! تم استلام طلبك بنجاح';
-  thanksPhone.textContent='📱 '+orderData.phone;
   var names={1:'باك شهر واحد',2:'باك شهرين',3:'باك 3 شهور'};
   var items=[{name:'Calmida - '+names[orderData.main_qty],old:orderData.main_qty*249,price:prices[orderData.main_qty],img:'pack'+orderData.main_qty+'.webp',gift:''}];
   if(orderData.upsell1)items.push({name:'زيت المفاصل',old:199,price:99,img:'apciel1.jpg.webp',gift:'🎁 هدية -50%'});
@@ -325,8 +333,8 @@ function renderThanks(){
   var total=0;
   thanksItems.innerHTML=items.map(function(i){
     total+=i.price;
-    return '<div style="background:#fff;border:1px solid #e4dac3;border-radius:16px;padding:8px;overflow:hidden;font-size:14px;line-height:1.5">'
-      +'<img src="'+i.img+'" style="display:block;width:100%;height:15dvh;object-fit:contain;background:#F6F1E3;border-radius:12px;margin-bottom:6px">'
+    return '<div style="background:#fff;border:1.5px solid #d9c48f;border-radius:18px;padding:8px;overflow:hidden;font-size:14px;line-height:1.5;box-shadow:0 10px 24px rgba(99,82,38,.12)">'
+      +'<img src="'+i.img+'" style="display:block;width:100%;height:14dvh;object-fit:contain;background:#fffdf6;border-radius:12px;margin-bottom:6px">'
       +'<b>'+i.name+'</b><br>'+(i.gift?i.gift+'<br>':'')
       +(i.old>i.price?'<del>'+i.old+' درهم</del> ← ':'')
       +'<b style="color:#0A7C86">'+i.price+' درهم</b></div>';
