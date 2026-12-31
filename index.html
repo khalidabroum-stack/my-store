@@ -252,6 +252,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div><div style="font-size:22px;line-height:1.2">🚚</div>توصيل فابور</div>
 <div><div style="font-size:22px;line-height:1.2">💵</div>قلب وعاد خلص</div>
 </div>
+<p id="thanksCall" style="margin:10px 0 0;background:linear-gradient(135deg,#fff6da,#ffeebd);border:1.5px solid #e8a33d;color:#6b4a00;font-weight:900;font-size:clamp(12px,3.7vw,14.5px);line-height:1.6;border-radius:16px;padding:9px 10px;box-shadow:0 10px 22px rgba(232,163,61,.25)"></p>
 </section></main>
 
 <div class="sticky-cta" id="stickyCta"><div class="sticky-inner">
@@ -372,10 +373,12 @@ function renderThanks(){
       +'<div style="display:flex;direction:ltr;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:8px;background:linear-gradient(90deg,#0A7C86,#159A6C);border-radius:99px;padding:6px 2px;font-weight:900;color:#fff;font-size:clamp(12px,3.8vw,21px);white-space:nowrap;box-shadow:0 10px 20px rgba(10,124,134,.3)">'
       +(i.old>i.price?'<s style="color:#cfe8e4;font-size:.72em">'+i.old+'</s>':'')
       +'<span>'+i.price+' درهم</span></div>'
-      +'<span style="background:#F3EAD2;color:#8a6d2f;border:1px solid #d9c48f;font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:99px;margin-top:6px;white-space:nowrap">وفّر '+(i.old-i.price)+' درهم</span>'
+      +'<span style="visibility:'+(i.old>i.price?'visible':'hidden')+';background:#F3EAD2;color:#8a6d2f;border:1px solid #d9c48f;font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:99px;margin-top:6px;white-space:nowrap">وفّر '+(i.old-i.price)+' درهم</span>'
       +'</div>';
   }).join('');
   thanksTotal.textContent=total;
+  var man=isMan(orderData.full_name);
+  thanksCall.textContent='📞 ما تنسا'+(man?'ش سي ':'يش لالة ')+first+'، خلي التيليفون ديالك حداك، غادي يعيطو ليك ناس التأكيد باش تأكد الطلبية ديالك';
 }
 function submitOrder(){var skus=['articulaire-comp30'],qtes=[orderData.main_qty];if(orderData.upsell1){skus.push('joint-oil');qtes.push(1)}if(orderData.upsell2){skus.push(orderData.upsell2_type==='magnesium-men'?'magnesium':'sciatica');qtes.push(1)}orderData.sku=skus.join(' / ');orderData.qte=qtes.join('/');orderData.price=prices[orderData.main_qty]+(orderData.upsell1?99:0)+(orderData.upsell2?59:0);renderThanks();showFlow("thanksPage");fireConfetti();var id=makeEventId();if(window.fbq)fbq('track','Purchase',{value:orderData.price,currency:'MAD'},{eventID:id});sendCAPI('Purchase',orderData.price,orderData.phone,orderData.full_name,id);fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).catch(function(){})}
 orderFormInfo.onsubmit=function(e){e.preventDefault();clearFormError();var n=validateName(full_name.value);if(!n)return;var p=validatePhone(phone.value);if(!p)return;orderStarted=true;trapBack();clearTimeout(surveyTimer);leadPopup.style.display='none';surveyPopup.style.display='none';helpBtn.style.display='none';orderData={full_name:n,phone:p,main_qty:selectedQty,upsell1:false,upsell2:false,upsell2_type:isMan(n)?'magnesium-men':'sciatica-women'};var id=makeEventId();if(window.fbq){fbq('track','Lead',{value:prices[selectedQty],currency:'MAD'},{eventID:id});fbq('track','CompleteRegistration',{value:prices[selectedQty],currency:'MAD'})}sendCAPI('Lead',prices[selectedQty],p,n,id);showWin()};
