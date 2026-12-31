@@ -20,20 +20,20 @@
 .offer-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 .offer-choice-new{position:relative;width:100%;height:100%;padding:7px;border:1.5px solid #d9c48f;border-radius:22px;background:#fffdf6;cursor:pointer;text-align:center;font-family:Cairo,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 12px 26px rgba(99,82,38,.13);overflow:hidden}
 .offer-choice-new.selected,.offer-wide.selected{border:2.5px solid #078B91;background:#fffdf6;box-shadow:0 14px 30px rgba(7,139,145,.28)}
-.offer-choice-new img{width:100%;height:150px;object-fit:cover;object-position:center;border-radius:17px;margin:0;display:block}
-.offer-choice-new b{font-size:19px;color:#0A7C86;white-space:nowrap;font-weight:900;margin-top:8px;line-height:1.35}
+.offer-choice-new img{width:100%;height:118px;object-fit:cover;object-position:center;border-radius:15px;margin:0;display:block}
+.offer-choice-new b{font-size:17px;color:#0A7C86;white-space:nowrap;font-weight:900;margin-top:6px;line-height:1.35}
 .offer-wide{position:relative;width:100%;margin-top:14px;padding:7px;border:1.5px solid #d9c48f;border-radius:22px;background:#fffdf6;cursor:pointer;text-align:right;font-family:Cairo,sans-serif;display:flex;align-items:stretch;gap:10px;box-shadow:0 12px 26px rgba(99,82,38,.13);overflow:hidden}
-.offer-wide img{width:44%;height:auto;min-height:145px;flex:0 0 44%;object-fit:cover;border-radius:17px;display:block}
-.offer-info{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;line-height:1.4;flex:1;padding:8px 4px}.offer-info b{font-size:19px;color:#0A7C86;font-weight:900}
-.offer-badge{position:absolute;top:14px;left:14px;z-index:3;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:11.5px;font-weight:900;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 18px rgba(99,82,38,.2)}
-.offer-wide .offer-badge{right:14px;left:auto}
-.offer-wide .offer-check{left:14px;right:auto}
+.offer-wide img{width:42%;height:auto;min-height:118px;flex:0 0 42%;object-fit:cover;border-radius:15px;display:block}
+.offer-info{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;line-height:1.4;flex:1;padding:8px 4px}.offer-info b{font-size:17px;color:#0A7C86;font-weight:900}
+.offer-badge{position:absolute;top:8px;left:8px;z-index:3;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:10px;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 6px 14px rgba(99,82,38,.2)}
+.offer-wide .offer-badge{right:8px;left:auto;top:8px}
+.offer-wide .offer-check{left:8px;right:auto;top:8px}
 .offer-sub{font-size:12.5px;color:#756d5d;font-weight:800;white-space:nowrap}
-.offer-price{display:flex;direction:ltr;align-items:center;justify-content:center;gap:8px;width:92%;margin-top:auto;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:4px 8px;font-size:20px;font-weight:900;color:#0A7C86;white-space:nowrap}
+.offer-price{display:flex;direction:ltr;align-items:center;justify-content:center;gap:7px;width:94%;margin-top:auto;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:3px 7px;font-size:18px;font-weight:900;color:#0A7C86;white-space:nowrap}
 .offer-price s{font-size:14px;color:#999;font-weight:700}
 .offer-save{background:#F6F1E3;color:#8a6d2f;border:1px solid #d9c48f;font-size:12px;font-weight:900;padding:2px 10px;border-radius:99px;margin-top:7px}
 .offer-save.empty{visibility:hidden}
-.offer-check{display:none;position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#12B5B0,#078B91);color:#fff;align-items:center;justify-content:center;font-weight:900;z-index:3;box-shadow:0 8px 18px rgba(7,139,145,.35)}.selected .offer-check{display:flex}
+.offer-check{display:none;position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#12B5B0,#078B91);color:#fff;align-items:center;justify-content:center;font-weight:900;z-index:3;box-shadow:0 8px 18px rgba(7,139,145,.35)}.selected .offer-check{display:flex}
 .form-error{color:#D32F2F;font-weight:800;text-align:center;margin:8px 0;padding:9px;background:#FFF3E8;border-radius:12px;display:none}.form-error.show{display:block}
 .form-title{text-align:center;margin:12px 0 8px}.form-title h3{margin:0;color:#0A7C86;font-size:21px;font-weight:900}.form-title p{margin:1px 0 0;color:#756d5d;font-size:13px;font-weight:700}
 .field{margin-bottom:8px}.field label{display:block;font-weight:900;color:#0A7C86;font-size:14.5px;margin-bottom:3px}
@@ -239,7 +239,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#159A6C,#0A7C86 70%);color:#fff;font-size:30px;line-height:52px;box-shadow:0 10px 22px rgba(10,124,134,.35)">✓</div>
 </div>
 <h2 id="thanksTitle" style="color:#0A7C86;margin:7px 0 1px;font-size:clamp(16px,4.7vw,20px);line-height:1.35;white-space:nowrap;font-weight:900"></h2>
-<p style="margin:1px 0 8px;font-weight:800;font-size:clamp(11px,3.4vw,13px);white-space:nowrap;color:#756d5d">🎁 بما أنك خديتي الهدية، استافدتي من تخفيض <span dir="ltr">-50% و -70%</span></p>
+<p style="margin:1px 0 8px;font-weight:800;font-size:clamp(12px,3.6vw,14px);white-space:nowrap;color:#756d5d">🎁 بما أنك خديتي الهدية، استافدتي من تخفيض كبير</p>
 <div id="thanksItems" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px"></div>
 <div style="background:linear-gradient(135deg,#075E66,#0A7C86 55%,#159A6C);border:1.5px solid #c9a45c;border-radius:20px;padding:10px 12px;margin-top:10px;color:#fff;box-shadow:0 16px 32px rgba(10,124,134,.3)">
 <p style="margin:0;font-weight:800;font-size:15px;white-space:nowrap">🚚 التوصيل حتى لباب الدار: <span style="color:#e8c9a0">فابور 0 درهم</span></p>
@@ -352,7 +352,7 @@ function isMan(name){var parts=(name||'').trim().split(/\s+/);var raw=parts[0]||
 function goUpsell2(){var man=isMan(orderData.full_name);orderData.upsell2_type=man?'magnesium-men':'sciatica-women';document.getElementById('upsell2Img').src=man?'UPS-MEN-MAGNESIUM-59.webp':'apciel2.jpg.webp';document.getElementById('upsell2Head').textContent=man?'مغنيزيوم للاسترخاء والنوم بـ 59 درهم بدل 199 درهم':'مكمل عرق النسا بـ 59 درهم بدل 199 درهم';showFlow('upsell2Page')}
 function renderThanks(){
   var first=orderData.full_name.split(/\s+/)[0];
-  thanksTitle.textContent='شكراً '+(isMan(orderData.full_name)?'سيد ':'سيدة ')+first+'! تم استلام طلبك بنجاح';
+  thanksTitle.textContent='شكراً '+(isMan(orderData.full_name)?'سيد ':'سيدة ')+first+' ! تم استلام طلبك بنجاح';
   var names={1:'باك شهر واحد',2:'باك شهرين',3:'باك 3 شهور'};
   var items=[{name:names[orderData.main_qty],old:orderData.main_qty*249,price:prices[orderData.main_qty],img:'pack'+orderData.main_qty+'.webp',gift:'Calmida',badge:'الأكثر<br>طلباً'}];
   if(orderData.upsell1)items.push({name:'زيت المفاصل',old:199,price:99,img:'apciel1.jpg.webp',gift:'🎁 هدية -50%',badge:'هدية<br>-50%'});
@@ -364,12 +364,13 @@ function renderThanks(){
     total+=i.price;
     return '<div style="position:relative;background:#fffdf6;border:1.5px solid #d9c48f;border-radius:18px;padding:5px;overflow:hidden;line-height:1.45;box-shadow:0 10px 22px rgba(99,82,38,.12)">'
       +'<div style="position:absolute;top:9px;left:9px;z-index:2;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#e8c9a0);border:1.5px solid #c9a45c;color:#0A7C86;font-size:10px;font-weight:900;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center">'+i.badge+'</div>'
-      +'<img src="'+i.img+'" style="display:block;width:100%;height:16dvh;object-fit:contain;background:#fffdf6;border-radius:13px">'
+      +'<img src="'+i.img+'" style="display:block;width:100%;height:17dvh;object-fit:contain;background:#fffdf6;border-radius:13px;transform:scale(1.12)">'
       +'<div style="padding:6px 2px 2px"><b style="color:#0A7C86;font-size:15px;white-space:nowrap">'+i.name+'</b><br>'
       +'<span style="color:#756d5d;font-weight:800;font-size:12.5px;white-space:nowrap">'+i.gift+'</span>'
-      +'<div style="display:flex;direction:ltr;align-items:center;justify-content:center;gap:6px;margin-top:6px;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:4px 2px;font-weight:900;color:#0A7C86;font-size:16px;white-space:nowrap">'
-      +(i.old>i.price?'<del style="color:#999;font-size:12.5px">'+i.old+'</del>':'')
-      +'<span>'+i.price+' درهم</span></div></div></div>';
+      +'<div style="margin-top:6px;background:#fff;border:1.5px solid #e4dac3;border-radius:99px;padding:4px 2px;font-weight:900;color:#0A7C86;font-size:15px;white-space:nowrap">'
+      +i.price+' درهم'
+      +(i.old>i.price?' <span style="color:#999;font-size:12px;font-weight:700">بدل '+i.old+'</span>':'')
+      +'</div></div></div>';
   }).join('');
   thanksTotal.textContent=total;
 }
