@@ -286,15 +286,16 @@ function isMan(name){
   var raw=parts[0]||'';
   var first=normalizeName(raw);
   var second=normalizeName(parts[1]||'');
-  if(first==='عبد')return true;
-  if(first==='نور')return second!=='الهدي';
-  if(/^(بو|ابو|أبو|مولاي|سيدي|الحاج|سي)$/.test(raw))return true;
-  if(/^(لالة|لالا|الحاجة)$/.test(raw))return false;
-  var maleEx=['حمزه','طلحه','معاويه','اسامه','عبيده','حذيفه','عقبه','قتاده'];
-  var femaleEx=['مريم','زينب','سعاد','وداد','نهاد','اعتماد','ابتسام','اكرام','احلام','انوار','ياسمين','نسرين','حنين','رنين','جيهان'];
+  if(first.indexOf('عبد')===0||first.indexOf('abd')===0)return true;
+  if(first==='نور'||first==='nour'||first==='noor')return second!=='الهدي'&&second!=='houda'&&second!=='elhouda';
+  if(/^(بو|ابو|أبو|مولاي|سيدي|الحاج|سي|moulay|sidi|haj|si)$/i.test(raw))return true;
+  if(/^(لالة|لالا|الحاجة|lalla|hajja)$/i.test(raw))return false;
+  var maleEx=['حمزه','طلحه','معاويه','اسامه','عبيده','حذيفه','عقبه','قتاده','يحيي','موسي','عيسي','طه','رضا','hamza','oussama','usama','talha','yahya','moussa','musa','issa','taha','reda','rida','mouad','moad','aymane','ayman','anas','ilyas','yassine','yassin','amine','amin','mehdi','mahdi','omar','oumar','youssef','yousef','yusuf','mohamed','mohammed','ahmed','ahmad','ali','hassan','hassane','houssine','khalid','rachid','said','saad','tariq','tarik','nabil','karim','samir','hicham','adnane','adnan','sofiane','soufiane','walid','zakaria','ayoub','bilal','hamid','mustapha','mostafa','ibrahim','ismail','idriss','driss','larbi','miloud','jilali','bouchaib'];
+  var femaleEx=['مريم','زينب','سعاد','وداد','نهاد','اعتماد','ابتسام','اكرام','احلام','انوار','ياسمين','نسرين','حنين','رنين','جيهان','فاطمه','خديجه','عائشه','سلمي','ساره','فرح','زهره','كريمه','لطيفه','مليكه','نعيمه','سعيده','رجاء','هبه','ندي','نوره','رانيا','دنيا','حنان','هدي','اسماء','خوله','كوثر','سكينه','اميمه','شيماء','هاجر','ليلي','سلوي','نجوي','مني','farah','salma','sara','sarah','khadija','fatima','zahra','zohra','mariam','maryam','meriem','meryem','zineb','khaoula','kawtar','kaoutar','soukaina','oumaima','chaimae','chaima','asmae','asma','imane','ibtissam','ikram','ahlam','hanae','hana','loubna','sanae','sana','wafae','wafa','najwa','latifa','malika','naima','saida','saadia','rajae','raja','hiba','nada','noura','nora','rania','dounia','yasmine','nesrine','hanane','hanan','jihan','jihane','widad','nihad','souad','houda','huda','aicha','aisha','aycha','fatna','hajar','layla','leila','salwa','mouna','mona','karima','naeima'];
   if(maleEx.indexOf(first)>-1)return true;
   if(femaleEx.indexOf(first)>-1)return false;
   if(/(ة|اء|ى)$/.test(raw))return false;
+  if(/(a|ah|ae|ia|ya)$/i.test(raw))return false;
   return true;
 }
 function goUpsell2(){var man=isMan(orderData.full_name);orderData.upsell2_type=man?'magnesium-men':'sciatica-women';document.getElementById('upsell2Img').src=man?'UPS-MEN-MAGNESIUM-59.webp':'apciel2.jpg.webp';document.getElementById('upsell2Head').textContent=man?'مغنيزيوم للاسترخاء والنوم بـ 79 درهم بدل 197 درهم':'مكمل عرق النسا بـ 79 درهم بدل 197 درهم';showFlow('upsell2Page')}
