@@ -5,7 +5,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero.webp" fetchpriority="high">
-<link rel="preload" as="image" href="mascot3.webp">
 <meta name="facebook-domain-verification" content="bgkidd2sclme0mit8cha65l5xetj88">
 <title>Calmida | راحة أكثر لمفاصلك</title>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2144265349814751');fbq('track','PageView');</script>
@@ -200,7 +199,7 @@ button:active{transform:scale(.97)}button.btn-clicked{animation:shake .35s}butto
 <div><div style="font-size:22px;line-height:1.2">📞</div>نعيطو ليك</div><div><div style="font-size:22px;line-height:1.2">📦</div>نغلفو طلبك</div><div><div style="font-size:22px;line-height:1.2">🚚</div>توصيل فابور</div><div><div style="font-size:22px;line-height:1.2">💵</div>قلب وعاد خلص</div></div>
 <p id="thanksCall" style="margin:6px 0 0;background:linear-gradient(135deg,#fff6da,#ffeebd);border:1.5px solid #e8a33d;color:#6b4a00;font-weight:900;font-size:clamp(11px,3.4vw,13.5px);line-height:1.5;border-radius:16px;padding:8px 10px;box-shadow:0 10px 22px rgba(232,163,61,.25)"></p>
 </section></main>
-<div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><div><p class="sticky-title">راحة المفاصل</p><p class="sticky-sub">الدفع عند الاستلام</p></div><div class="sticky-btn-wrap"><div class="mascot-bubble2 sticky-bubble" id="mascotBubble">باباي 👋</div><img class="mascot-img mascot-layer sticky-mascot" id="mascotImgA" src="mascot3.webp"><img class="mascot-img mascot-layer sticky-mascot" id="mascotImgB" src="mascot1.webp" style="opacity:0"><a class="sticky-btn" href="#order-after-hero">اطلب الآن</a></div></div></div>
+<div class="sticky-cta" id="stickyCta"><div class="sticky-inner"><div><p class="sticky-title">راحة المفاصل</p><p class="sticky-sub">الدفع عند الاستلام</p></div><div class="sticky-btn-wrap"><a class="sticky-btn" href="#order-after-hero">اطلب الآن</a></div></div></div>
 <button id="helpBtn" onclick="openSurveyManual()">💬 عندك مشكل؟ صيفطو لينا</button>
 <div id="leadPopup" class="popup-overlay"><div class="lead-box">
 <button class="lead-close" onclick="closeLead()">×</button>
@@ -347,37 +346,6 @@ skipUpsell2.addEventListener('click',function(){declineClick(this,submitOrder)})
 var audioIsPlaying=false;
 function playAudio(){if(audioIsPlaying){myAudio.pause();audioIcon.textContent='▶';audioText.textContent='برك وسمع بصوتها';audioBox.classList.remove('playing');audioIsPlaying=false}else{myAudio.play();audioIcon.textContent='⏸';audioText.textContent='الصوت خدام...';audioBox.classList.add('playing');audioIsPlaying=true;myAudio.onended=function(){audioIcon.textContent='▶';audioText.textContent='عاود سمع';audioBox.classList.remove('playing');audioIsPlaying=false}}}
 document.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.classList.add('btn-clicked');if(navigator.vibrate)navigator.vibrate(30);setTimeout(function(){b.classList.remove('btn-clicked')},400)})});
-(function(){
-  var A=document.getElementById('mascotImgA');
-  var B=document.getElementById('mascotImgB');
-  var bubble=document.getElementById('mascotBubble');
-  if(!A||!B)return;
-  ['mascot1.webp','mascot2.webp','mascot3.webp','mascot4.webp','mascot5.webp','mascot6.webp'].forEach(function(s){var i=new Image();i.src=s});
-  var seq=[
-    ['mascot3.webp','باباي 👋',1100],
-    ['mascot1.webp','باباي 👋',450],
-    ['mascot3.webp','باباي 👋',900],
-    ['mascot2.webp','',260],
-    ['mascot1.webp','',700],
-    ['mascot5.webp','شوف هنا',850],
-    ['mascot4.webp','هنا فين تكليكي 👇',1000],
-    ['mascot6.webp','هنا فين تكليكي 👇',1000],
-    ['mascot4.webp','هنا فين تكليكي 👇',1000],
-    ['mascot1.webp','',800],
-    ['mascot2.webp','',260]
-  ];
-  var k=0,front=A,back=B;
-  function next(){
-    var s=seq[k%seq.length];k++;
-    back.src=s[0];
-    back.style.opacity='1';
-    front.style.opacity='0';
-    var t=front;front=back;back=t;
-    if(s[1]&&bubble)bubble.textContent=s[1];
-    setTimeout(next,s[2]);
-  }
-  setTimeout(next,900);
-})();
 var TRK={start:Date.now(),maxScroll:0,lastSection:'صورة-البداية',sections:[],clicks:[],formField:'',formStarted:false,sent:false};
 addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;if(m>0)TRK.maxScroll=Math.max(TRK.maxScroll,Math.min(100,Math.round(scrollY/m*100)))},{passive:true});
 var trkObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){TRK.lastSection=e.target.dataset.track;if(TRK.sections.indexOf(e.target.dataset.track)<0)TRK.sections.push(e.target.dataset.track)}})},{threshold:.25});
