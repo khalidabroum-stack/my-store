@@ -278,7 +278,7 @@ function surveyToOrder(){closeSurvey();selectedQty=1;updateOfferUI();goToOffer()
 var SURVEY_REPLIES={'الثمن غالي عليا':'فهمتك، عبوتان بـ 319 يعني 159,5 للعبوة بلاصة 249، ربحت 179 درهم.\nالتوصيل فابور، وما تخلص حتى يوصلك.\nوإلا ما حسيت بالفرق في 30 يوم نرجعو ليك فلوسك.','بغيت نفكر شوية':'فهمتك، خود وقتك، غير الحريق ما كيستناش.\nالتخفيض -50% محجوز ليك غير اليوم.\nما غادي تخلص والو دابا، الدفع حتى يوصلك.','ما فهمتش المنتج مزيان':'Calmida كيعاون يرجع السائل اللي بين المفاصل.\nكبسولة وحدة في النهار، عبوة فيها 30 كبسولة.\nشنو اللي ما فهمت؟ كتبو لينا.','خايف ما يوصلنيش':'حقك تخاف.\nما كنطلبو حتى درهم قبل.\nكيوصلك حتى لدارك، كتشوفو عاد كتخلص، والتوصيل فابور.','مشكل آخر في الموقع':'سمح لينا، كتب لينا المشكل لتحت وغادي نصلحوه.\nما تخلص حتى يوصلك، والتوصيل فابور، وضمان 30 يوم.'};
 function pickReason(r){if(window._p)return;window._p=true;surveyReason=r;surveyAskBox.style.display='none';surveyDoneBox.style.display='block';surveyText.textContent=SURVEY_REPLIES[r]||''}
 function submitSurveyMsg(){sendSurveyOnce();surveyTitle.textContent='✅ وصلنا رأيك، شكراً';setTimeout(closeSurvey,1600)}
-function showWin(){winOpened=false;winVideo.pause();winVideo.currentTime=0;winVideo.style.display='none';winGiftImg.style.display='block';winBtn.style.display='none';winTitle.innerHTML='مبروك <span dir="ltr">'+orderData.full_name.split(/\s+/)[0]+'</span>! راك فزت';winText.textContent='نتا هو الزبون رقم 2000 ديال CALMIDA 🎉';winPopup.style.display='flex';fireConfetti();winAutoTimer=setTimeout(openGift,500);var t=60;winTimer.textContent=t;clearInterval(winInterval);winInterval=setInterval(function(){winTimer.textContent=--t;if(t<=0)clearInterval(winInterval)},1000)}
+function showWin(){winOpened=false;winVideo.pause();winVideo.currentTime=0;winVideo.style.display='none';winGiftImg.style.display='block';winBtn.style.display='none';winTitle.innerHTML='مبروك <span dir="ltr">'+orderData.full_name.split(/\s+/)[0]+'</span>! ربحتي';winText.textContent='راك من الزبناء المحظوظين ديال CALMIDA 🎉';winPopup.style.display='flex';fireConfetti();winAutoTimer=setTimeout(openGift,500);var t=60;winTimer.textContent=t;clearInterval(winInterval);winInterval=setInterval(function(){winTimer.textContent=--t;if(t<=0)clearInterval(winInterval)},1000)}
 function openGift(){if(winOpened)return;winOpened=true;winGiftImg.style.display='none';winVideo.style.display='block';winVideo.play().catch(function(){});fireConfetti();setTimeout(function(){winBtn.style.display='block'},3400)}
 function closeWin(){clearInterval(winInterval);winVideo.pause();winPopup.style.display='none';showFlow("upsell1Page")}
 function isMan(name){
@@ -301,7 +301,7 @@ function isMan(name){
 function goUpsell2(){var man=isMan(orderData.full_name);orderData.upsell2_type=man?'magnesium-men':'sciatica-women';document.getElementById('upsell2Img').src=man?'UPS-MEN-MAGNESIUM-59.webp':'apciel2.jpg.webp';document.getElementById('upsell2Head').textContent=man?'مغنيزيوم للاسترخاء والنوم بـ 79 درهم بدل 197 درهم':'مكمل عرق النسا بـ 79 درهم بدل 197 درهم';showFlow('upsell2Page')}
 function renderThanks(){
   var first=orderData.full_name.split(/\s+/)[0];
-  thanksTitle.textContent='شكراً '+(isMan(orderData.full_name)?'سي ':'لالة ')+first+' ! تم استلام طلبك بنجاح';
+  thanksTitle.textContent='شكراً '+first+' ! تم استلام طلبك بنجاح';
   var names={1:'باك شهر واحد',2:'باك شهرين',3:'باك 3 شهور'};
   var subs={1:'عبوة واحدة',2:'عبوتان',3:'ثلاث عبوات'};
   var items=[{name:names[orderData.main_qty],sub:subs[orderData.main_qty],old:orderData.main_qty*249,price:prices[orderData.main_qty],img:'pack'+orderData.main_qty+'.webp',badge:'الأكثر<br>طلباً',fit:'cover'}];
@@ -326,7 +326,7 @@ function renderThanks(){
   }).join('');
   thanksTotal.textContent=total;
   var man=isMan(orderData.full_name);
-  thanksCall.textContent='ما تنسا'+(man?'ش سي ':'يش لالة ')+first+'، خلي التيليفون ديالك حداك، غادي يعيطو ليك ناس التأكيد باش تأكد الطلبية ديالك 📞';
+  thanksCall.textContent='ما تنساش '+first+'، خلي التيليفون ديالك حداك، غادي يعيطو ليك ناس التأكيد باش تأكد الطلبية ديالك 📞';
 }
 function submitOrder(){
   var skus=['articulaire-comp30'],qtes=[orderData.main_qty];
